@@ -10,9 +10,6 @@
     <string name="auth_registration_failed">Could not create an account. Check your connection and try again.</string>
     <string name="auth_sdk_unavailable">The SDK is not initialized.</string>
     <string name="auth_restoring">Restoring session</string>
-    <string name="auth_recovery_title">Recovery phrase</string>
-    <string name="auth_recovery_warning">Write down these 12 words. They are the only way to recover your account.</string>
-    <string name="auth_saved_it">I saved it</string>
 
     <string name="auth_intro_title">This is Bloom</string>
     <string name="auth_intro_subtitle">End-to-end encrypted messenger with a seamless experience</string>
@@ -28,9 +25,7 @@
     <string name="auth_word">Word</string>
     <string name="auth_words_filled">%1$d of 12 words</string>
 
-    <string name="auth_welcome_back">Welcome back!</string>
-    <string name="auth_account_ready">Your account is ready.</string>
-    <string name="auth_continue_to_chats">Continue to chats</string>
-
-    <string name="auth_chats_coming_soon">Chats will appear after the SDK is connected.</string>
+    <string name="main_unknown_user">Bloom user</string>
+    <string name="main_user_id">ID: %1$s</string>
+    <string name="main_logout">Log out</string>
 </resources>
