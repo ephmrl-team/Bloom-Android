@@ -44,6 +44,7 @@ import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.sdk.BloomBackgroundErrorListener
 import pw.ephmrl.bloom.sdk.BloomConnectionListener
 import pw.ephmrl.bloom.sdk.model.User
+import pw.ephmrl.bloom.ui.chat.ChatScreen
 import pw.ephmrl.bloom.ui.chatlist.ChatListScreen
 import pw.ephmrl.bloom.ui.chatlist.rememberChatsState
 import pw.ephmrl.bloom.ui.settings.SettingsDetailScreen
@@ -62,6 +63,7 @@ fun MainScreen(
 ) {
     var selectedTab by rememberSaveable { mutableIntStateOf(TAB_CHATS) }
     var settingsRoute by remember { mutableStateOf<SettingsRoute?>(null) }
+    var openChatId by rememberSaveable { mutableStateOf<Int?>(null) }
     val client = BloomSdk.client
     val chatsState = rememberChatsState(client)
     val isOnline = rememberIsOnline()
@@ -103,9 +105,23 @@ fun MainScreen(
         hasError = hasError || chatsState.hasError,
     )
     val detailRoute = settingsRoute
+    val openChat = openChatId?.let { id -> chatsState.chats.firstOrNull { it.id == id } }
 
-    BackHandler(enabled = detailRoute != null) {
+    BackHandler(enabled = detailRoute != null && openChat == null) {
         settingsRoute = null
+    }
+
+    BackHandler(enabled = openChat != null) {
+        openChatId = null
+    }
+
+    if (openChat != null) {
+        ChatScreen(
+            chat = openChat,
+            isTyping = openChat.id in chatsState.typingChatIds,
+            onBack = { openChatId = null },
+        )
+        return
     }
 
     Scaffold(
@@ -210,6 +226,7 @@ fun MainScreen(
             selectedTab == TAB_CHATS -> ChatListScreen(
                 state = chatsState,
                 currentUserId = user.id,
+                onChatClick = { openChatId = it.id },
                 modifier = Modifier.padding(padding),
             )
 

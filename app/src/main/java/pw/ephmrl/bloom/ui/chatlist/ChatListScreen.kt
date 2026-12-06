@@ -26,11 +26,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import pw.ephmrl.bloom.R
+import pw.ephmrl.bloom.sdk.model.ChatResponse
 
 @Composable
 fun ChatListScreen(
     state: ChatsState,
     currentUserId: String,
+    onChatClick: (ChatResponse) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when {
@@ -47,6 +49,7 @@ fun ChatListScreen(
                     chat = chat,
                     currentUserId = currentUserId,
                     isTyping = chat.id in state.typingChatIds,
+                    onClick = { onChatClick(chat) },
                 )
             }
         }

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bloom</string>
+
+    <string name="auth_encrypted">Сквозное шифрование</string>
+    <string name="auth_authorize">Войти</string>
+    <string name="auth_no_account">Нет аккаунта</string>
+    <string name="auth_invalid_mnemonic">Введите корректную фразу из 12 слов.</string>
+    <string name="auth_login_failed">Не удалось войти. Проверьте фразу и подключение.</string>
+    <string name="auth_registration_failed">Не удалось создать аккаунт. Проверьте подключение и попробуйте снова.</string>
+    <string name="auth_sdk_unavailable">SDK не инициализирован.</string>
+    <string name="auth_restoring">Восстановление сессии</string>
+
+    <string name="auth_intro_title">Это Bloom</string>
+    <string name="auth_intro_subtitle">Мессенджер со сквозным шифрованием и бесшовным опытом</string>
+    <string name="auth_encryption_title">Шифрование</string>
+    <string name="auth_encryption_subtitle">Только вы можете прочитать свои сообщения</string>
+    <string name="auth_conversations_title">Общение</string>
+    <string name="auth_conversations_subtitle">Голосовые сообщения, быстрые ответы и ничего лишнего</string>
+    <string name="auth_always_title">Синхронизация</string>
+    <string name="auth_always_subtitle">Одна и та же переписка на всех ваших устройствах</string>
+
+    <string name="auth_enter_mnemonic">Введите фразу</string>
+    <string name="auth_mnemonic_subtitle">Введите 12 слов фразы восстановления, чтобы войти.</string>
+    <string name="auth_word">Слово</string>
+    <string name="auth_words_filled">%1$d из 12 слов</string>
+
+    <string name="main_unknown_user">Пользователь Bloom</string>
+    <string name="main_user_id">ID: %1$s</string>
+    <string name="main_logout">Выйти</string>
+
+    <string name="nav_saved">Избранное</string>
+    <string name="nav_chats">Чаты</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="saved_empty_title">Пока ничего не сохранено</string>
+    <string name="saved_empty_description">Сообщения, которые вы сохраните, появятся здесь.</string>
+
+    <string name="chat_header_online">Чаты</string>
+    <string name="chat_header_connecting">Подключение…</string>
+    <string name="chat_header_offline">Нет интернета</string>
+    <string name="chat_header_error">Ошибка подключения</string>
+
+    <string name="chat_back">Назад</string>
+    <string name="chat_title_fallback">Чат</string>
+    <string name="chat_presence_online">В сети</string>
+    <string name="chat_presence_typing">Печатает…</string>
+    <string name="chat_presence_recently">Был недавно</string>
+    <string name="chat_presence_last_seen">Был %1$s</string>
+
+    <string name="chats_empty_title">Здесь пока нет чатов</string>
+    <string name="chats_empty_description">Начатые вами чаты появятся здесь.</string>
+    <string name="chats_no_messages">Нет сообщений</string>
+    <string name="chats_unknown">Без имени</string>
+    <string name="chats_typing">Печатает</string>
+    <string name="chats_unread">Непрочитанных: %1$d</string>
+    <string name="chats_sent">Отправлено</string>
+    <string name="chats_read">Прочитано</string>
+
+    <string name="settings_back">Назад</string>
+    <string name="settings_recovery_phrase">Фраза восстановления</string>
+    <string name="settings_encryption_keys">Ключи шифрования</string>
+    <string name="settings_appearance">Оформление</string>
+    <string name="settings_storage">Хранилище</string>
+    <string name="settings_about">О приложении</string>
+    <string name="settings_logout">Выйти</string>
+    <string name="settings_logout_title">Выйти из аккаунта?</string>
+    <string name="settings_logout_message">Сохраните фразу восстановления перед выходом. Без неё войти снова не получится.</string>
+    <string name="settings_cancel">Отмена</string>
+
+    <string name="settings_profile_title">Профиль</string>
+    <string name="settings_recovery_phrase_title">Фраза восстановления</string>
+    <string name="settings_encryption_keys_title">Ключи шифрования</string>
+    <string name="settings_appearance_title">Оформление</string>
+    <string name="settings_storage_title">Хранилище</string>
+    <string name="settings_about_title">О приложении</string>
+
+    <string name="settings_recovery_unavailable">Фраза восстановления недоступна на этом устройстве.</string>
+    <string name="settings_show_phrase">Показать фразу</string>
+    <string name="settings_hide_phrase">Скрыть фразу</string>
+    <string name="settings_recovery_caption">Храните фразу восстановления в надёжном месте. Она понадобится, чтобы восстановить аккаунт, если вы потеряете все устройства.</string>
+
+    <string name="settings_no_keys">Ключи недоступны.</string>
+    <string name="settings_encryption_caption">Сравните этот отпечаток с другом, чтобы убедиться, что ваши чаты защищены сквозным шифрованием.</string>
+    <string name="settings_fingerprint_caption">Эмодзи-отпечаток всех ваших ключей шифрования</string>
+    <string name="settings_copy_fingerprint">Скопировать отпечаток</string>
+    <string name="settings_copied">Скопировано</string>
+    <string name="settings_copy">Копировать</string>
+    <string name="settings_ml_kem_fingerprint">Отпечаток ML-KEM-768</string>
+    <string name="settings_x448_fingerprint">Отпечаток X448</string>
+    <string name="settings_ed448_fingerprint">Отпечаток Ed448</string>
+
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Системное</string>
+    <string name="settings_theme_light">Светлое</string>
+    <string name="settings_theme_dark">Тёмное</string>
+    <string name="settings_appearance_caption">Изменения темы применяются сразу во всём приложении.</string>
+
+    <string name="settings_documents">Документы</string>
+    <string name="settings_temporary_files">Временные файлы</string>
+    <string name="settings_total">Всего</string>
+    <string name="settings_clear_temporary">Очистить временные файлы</string>
+    <string name="settings_clear_temporary_title">Очистить временные файлы?</string>
+    <string name="settings_clear_temporary_message">Приложение создаст временные файлы заново.</string>
+    <string name="settings_clear">Очистить</string>
+
+    <string name="settings_version">Версия %1$s (%2$d)</string>
+    <string name="settings_about_license">Bloom — свободное программное обеспечение, распространяемое на условиях GNU General Public License версии 3.</string>
+</resources>

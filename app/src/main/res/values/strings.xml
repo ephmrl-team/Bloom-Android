@@ -40,6 +40,13 @@
     <string name="chat_header_offline">No internet</string>
     <string name="chat_header_error">Connection error</string>
 
+    <string name="chat_back">Back</string>
+    <string name="chat_title_fallback">Chat</string>
+    <string name="chat_presence_online">Online</string>
+    <string name="chat_presence_typing">typing…</string>
+    <string name="chat_presence_recently">Last seen recently</string>
+    <string name="chat_presence_last_seen">Last seen %1$s</string>
+
     <string name="chats_empty_title">No chats here yet</string>
     <string name="chats_empty_description">Chats you start will appear here.</string>
     <string name="chats_no_messages">No messages</string>
