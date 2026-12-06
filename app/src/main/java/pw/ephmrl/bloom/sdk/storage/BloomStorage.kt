@@ -18,6 +18,7 @@ import javax.crypto.spec.GCMParameterSpec
 object BloomStorage {
     private const val PREFERENCES = "bloom_sdk"
     private const val DATABASE_KEY = "db_encryption_key"
+    private const val RECOVERY_KEY = "recovery_key"
     private const val KEYSTORE = "AndroidKeyStore"
     private const val KEY_ALIAS = "bloom_root_db_key"
     private const val TAG = "BloomStorage"
@@ -63,6 +64,29 @@ object BloomStorage {
     }
 
     fun randomKey(): ByteArray = ByteArray(KEY_LENGTH).also { SecureRandom().nextBytes(it) }
+
+    @SuppressLint("ApplySharedPref")
+    fun saveRecoveryKey(context: Context, rawKey: String) {
+        val encoded = encrypt(rawKey.toByteArray(Charsets.UTF_8))
+        context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+            .edit()
+            .putString(RECOVERY_KEY, encoded)
+            .commit()
+    }
+
+    fun recoveryKey(context: Context): String? {
+        val stored = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+            .getString(RECOVERY_KEY, null) ?: return null
+        return decrypt(stored)?.toString(Charsets.UTF_8)
+    }
+
+    @SuppressLint("ApplySharedPref")
+    fun clearRecoveryKey(context: Context) {
+        context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+            .edit()
+            .remove(RECOVERY_KEY)
+            .commit()
+    }
 
     private fun encrypt(plainText: ByteArray): String {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")

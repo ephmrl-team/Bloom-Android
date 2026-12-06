@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.CircleShape
@@ -19,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -52,8 +54,10 @@ private const val WORD_COUNT = 12
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AuthMnemonicSheet(
+    isBusy: Boolean,
+    errorMessage: String?,
     onDismiss: () -> Unit,
-    onAuthorize: () -> Unit,
+    onAuthorize: (String) -> Unit,
     onNoAccount: () -> Unit,
 ) {
     val words = remember {
@@ -68,15 +72,15 @@ fun AuthMnemonicSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     ModalBottomSheet(
-        onDismissRequest = onDismiss,
+        onDismissRequest = { if (!isBusy) onDismiss() },
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .imePadding()
                 .navigationBarsPadding()
+                .imePadding()
                 .padding(horizontal = 24.dp)
                 .padding(bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -116,12 +120,14 @@ fun AuthMnemonicSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
+            Spacer(Modifier.height(8.dp))
+
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 440.dp),
-                contentPadding = PaddingValues(vertical = 16.dp),
+                contentPadding = PaddingValues(vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -144,21 +150,41 @@ fun AuthMnemonicSheet(
                 }
             }
 
+            if (errorMessage != null) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = errorMessage,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                    textAlign = TextAlign.Center,
+                )
+            }
+
+            Spacer(Modifier.height(16.dp))
+
             Button(
                 onClick = {
                     focusManager.clearFocus()
-                    onAuthorize()
+                    onAuthorize(words.joinToString(" ") { it.trim() })
                 },
-                enabled = isComplete,
+                enabled = isComplete && !isBusy,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
                 shape = CircleShape,
             ) {
-                Text(
-                    text = stringResource(R.string.auth_authorize),
-                    style = MaterialTheme.typography.titleMedium,
-                )
+                if (isBusy) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        strokeWidth = 2.dp,
+                        color = MaterialTheme.colorScheme.onPrimary,
+                    )
+                } else {
+                    Text(
+                        text = stringResource(R.string.auth_authorize),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
             }
 
             TextButton(
@@ -166,6 +192,7 @@ fun AuthMnemonicSheet(
                     focusManager.clearFocus()
                     onNoAccount()
                 },
+                enabled = !isBusy,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(48.dp),

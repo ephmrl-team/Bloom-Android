@@ -35,9 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,15 +61,13 @@ private const val AUTO_SCROLL_MILLIS = 5_000L
 
 @Composable
 fun AuthWelcomeScreen(
-    onAuthorized: () -> Unit,
-    onNoAccount: () -> Unit,
+    onAuthorize: () -> Unit,
 ) {
     val pagerState = rememberPagerState(pageCount = { PAGE_COUNT })
     val reduceMotion = rememberReducedMotion()
-    var showMnemonicSheet by remember { mutableStateOf(false) }
 
-    LaunchedEffect(pagerState, reduceMotion, showMnemonicSheet) {
-        if (reduceMotion || showMnemonicSheet) return@LaunchedEffect
+    LaunchedEffect(pagerState, reduceMotion) {
+        if (reduceMotion) return@LaunchedEffect
         while (true) {
             delay(AUTO_SCROLL_MILLIS)
             if (pagerState.isScrollInProgress) continue
@@ -90,9 +86,7 @@ fun AuthWelcomeScreen(
             WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
         ),
         bottomBar = {
-            WelcomeBottomBar(
-                onAuthorize = { showMnemonicSheet = true },
-            )
+            WelcomeBottomBar(onAuthorize = onAuthorize)
         },
     ) { padding ->
         Column(
@@ -113,20 +107,6 @@ fun AuthWelcomeScreen(
             PageIndicator(pagerState.currentPage)
             Spacer(Modifier.height(8.dp))
         }
-    }
-
-    if (showMnemonicSheet) {
-        AuthMnemonicSheet(
-            onDismiss = { showMnemonicSheet = false },
-            onAuthorize = {
-                showMnemonicSheet = false
-                onAuthorized()
-            },
-            onNoAccount = {
-                showMnemonicSheet = false
-                onNoAccount()
-            },
-        )
     }
 }
 

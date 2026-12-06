@@ -5,7 +5,14 @@
     <string name="auth_encrypted">End-to-end encrypted</string>
     <string name="auth_authorize">Authorize</string>
     <string name="auth_no_account">No account</string>
-    <string name="auth_registration_coming_soon">Account creation will be connected to the SDK later.</string>
+    <string name="auth_invalid_mnemonic">Enter a valid 12-word mnemonic.</string>
+    <string name="auth_login_failed">Could not sign in. Check your mnemonic and connection.</string>
+    <string name="auth_registration_failed">Could not create an account. Check your connection and try again.</string>
+    <string name="auth_sdk_unavailable">The SDK is not initialized.</string>
+    <string name="auth_restoring">Restoring session</string>
+    <string name="auth_recovery_title">Recovery phrase</string>
+    <string name="auth_recovery_warning">Write down these 12 words. They are the only way to recover your account.</string>
+    <string name="auth_saved_it">I saved it</string>
 
     <string name="auth_intro_title">This is Bloom</string>
     <string name="auth_intro_subtitle">End-to-end encrypted messenger with a seamless experience</string>
