@@ -46,6 +46,8 @@
     <string name="chat_presence_typing">Печатает…</string>
     <string name="chat_presence_recently">Был недавно</string>
     <string name="chat_presence_last_seen">Был %1$s</string>
+    <string name="chat_message_placeholder">Сообщение…</string>
+    <string name="chat_send">Отправить</string>
 
     <string name="chats_empty_title">Здесь пока нет чатов</string>
     <string name="chats_empty_description">Начатые вами чаты появятся здесь.</string>

@@ -19,6 +19,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -29,12 +30,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pw.ephmrl.bloom.BloomSdk
 import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.sdk.model.ChatResponse
 import pw.ephmrl.bloom.ui.components.BloomAvatar
 import pw.ephmrl.bloom.ui.components.ChatPresenceText
+import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,6 +48,7 @@ fun ChatScreen(
     modifier: Modifier = Modifier,
 ) {
     val client = BloomSdk.client
+    val scope = rememberCoroutineScope()
     val name = chat.title
         ?: chat.recipient?.displayName
         ?: chat.recipient?.username
@@ -116,10 +120,50 @@ fun ChatScreen(
             )
         },
     ) { padding ->
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),
-        )
+        ) {
+            Box(modifier = Modifier.weight(1f))
+
+            ChatFooter(
+                chatId = chat.id,
+                onSend = { text ->
+                    client?.let { api ->
+                        if (chat.id > 0) {
+                            scope.launch {
+                                runCatching {
+                                    api.sendMessage(
+                                        chat.id,
+                                        -1,
+                                        text,
+                                        UUID.randomUUID().toString(),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                },
+                onTypingStart = {
+                    client?.let { api ->
+                        if (chat.id > 0) {
+                            scope.launch {
+                                runCatching { api.startTyping(chat.id) }
+                            }
+                        }
+                    }
+                },
+                onTypingStop = {
+                    client?.let { api ->
+                        if (chat.id > 0) {
+                            scope.launch {
+                                runCatching { api.stopTyping(chat.id) }
+                            }
+                        }
+                    }
+                },
+            )
+        }
     }
 }

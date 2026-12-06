@@ -46,6 +46,8 @@
     <string name="chat_presence_typing">typing…</string>
     <string name="chat_presence_recently">Last seen recently</string>
     <string name="chat_presence_last_seen">Last seen %1$s</string>
+    <string name="chat_message_placeholder">Message</string>
+    <string name="chat_send">Send</string>
 
     <string name="chats_empty_title">No chats here yet</string>
     <string name="chats_empty_description">Chats you start will appear here.</string>
