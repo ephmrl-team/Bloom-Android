@@ -28,4 +28,15 @@
     <string name="main_unknown_user">Bloom user</string>
     <string name="main_user_id">ID: %1$s</string>
     <string name="main_logout">Log out</string>
+
+    <string name="nav_saved">Saved</string>
+    <string name="nav_chats">Chats</string>
+    <string name="nav_settings">Settings</string>
+    <string name="saved_empty_title">No saved messages</string>
+    <string name="saved_empty_description">Messages you keep for later will show up here.</string>
+
+    <string name="chat_header_online">Bloom</string>
+    <string name="chat_header_connecting">Connecting…</string>
+    <string name="chat_header_offline">No internet</string>
+    <string name="chat_header_error">Connection error</string>
 </resources>
