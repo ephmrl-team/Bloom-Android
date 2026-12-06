@@ -24,6 +24,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import pw.ephmrl.bloom.sdk.model.User
+import pw.ephmrl.bloom.ui.components.avatarBrush
+import pw.ephmrl.bloom.ui.components.initials
 
 @Composable
 fun SettingsProfileScreen(user: User) {

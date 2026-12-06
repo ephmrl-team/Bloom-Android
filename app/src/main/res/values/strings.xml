@@ -35,10 +35,19 @@
     <string name="saved_empty_title">No saved messages</string>
     <string name="saved_empty_description">Messages you keep for later will show up here.</string>
 
-    <string name="chat_header_online">Bloom</string>
+    <string name="chat_header_online">Chats</string>
     <string name="chat_header_connecting">Connecting…</string>
     <string name="chat_header_offline">No internet</string>
     <string name="chat_header_error">Connection error</string>
+
+    <string name="chats_empty_title">No chats here yet</string>
+    <string name="chats_empty_description">Chats you start will appear here.</string>
+    <string name="chats_no_messages">No messages</string>
+    <string name="chats_unknown">Unknown</string>
+    <string name="chats_typing">typing</string>
+    <string name="chats_unread">Unread: %1$d</string>
+    <string name="chats_sent">Sent</string>
+    <string name="chats_read">Read</string>
 
     <string name="settings_back">Back</string>
     <string name="settings_recovery_phrase">Recovery phrase</string>

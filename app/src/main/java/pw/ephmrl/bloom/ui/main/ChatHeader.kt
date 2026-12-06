@@ -5,7 +5,6 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.Handler
 import android.os.Looper
-import android.provider.Settings
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -37,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import pw.ephmrl.bloom.R
+import pw.ephmrl.bloom.ui.components.rememberReducedMotion
 
 enum class ChatHeaderState {
     Online,
@@ -174,20 +174,4 @@ private fun stateTitle(state: ChatHeaderState): Int = when (state) {
     ChatHeaderState.Connecting -> R.string.chat_header_connecting
     ChatHeaderState.Offline -> R.string.chat_header_offline
     ChatHeaderState.Error -> R.string.chat_header_error
-}
-
-@Composable
-private fun rememberReducedMotion(): Boolean {
-    val context = LocalContext.current
-    return remember(context) {
-        Settings.Global.getFloat(
-            context.contentResolver,
-            Settings.Global.ANIMATOR_DURATION_SCALE,
-            1f,
-        ) == 0f || Settings.Global.getFloat(
-            context.contentResolver,
-            Settings.Global.TRANSITION_ANIMATION_SCALE,
-            1f,
-        ) == 0f
-    }
 }

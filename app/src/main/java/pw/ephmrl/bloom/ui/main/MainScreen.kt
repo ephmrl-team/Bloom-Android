@@ -44,6 +44,8 @@ import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.sdk.BloomBackgroundErrorListener
 import pw.ephmrl.bloom.sdk.BloomConnectionListener
 import pw.ephmrl.bloom.sdk.model.User
+import pw.ephmrl.bloom.ui.chatlist.ChatListScreen
+import pw.ephmrl.bloom.ui.chatlist.rememberChatsState
 import pw.ephmrl.bloom.ui.settings.SettingsDetailScreen
 import pw.ephmrl.bloom.ui.settings.SettingsRoute
 import pw.ephmrl.bloom.ui.settings.SettingsScreen
@@ -61,6 +63,7 @@ fun MainScreen(
     var selectedTab by rememberSaveable { mutableIntStateOf(TAB_CHATS) }
     var settingsRoute by remember { mutableStateOf<SettingsRoute?>(null) }
     val client = BloomSdk.client
+    val chatsState = rememberChatsState(client)
     val isOnline = rememberIsOnline()
     var isConnected by remember(client) {
         mutableStateOf(client?.isWebSocketConnected() == true)
@@ -80,6 +83,7 @@ fun MainScreen(
 
             override fun onDisconnected() {
                 isConnected = false
+                chatsState.clearTyping()
             }
         }
         val errorListener = BloomBackgroundErrorListener { hasError = true }
@@ -96,7 +100,7 @@ fun MainScreen(
     val headerState = chatHeaderState(
         isOnline = isOnline,
         isConnected = isConnected,
-        hasError = hasError,
+        hasError = hasError || chatsState.hasError,
     )
     val detailRoute = settingsRoute
 
@@ -203,10 +207,10 @@ fun MainScreen(
         when {
             selectedTab == TAB_SAVED -> SavedTab(modifier = Modifier.padding(padding))
 
-            selectedTab == TAB_CHATS -> Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding),
+            selectedTab == TAB_CHATS -> ChatListScreen(
+                state = chatsState,
+                currentUserId = user.id,
+                modifier = Modifier.padding(padding),
             )
 
             selectedTab == TAB_SETTINGS && detailRoute != null -> SettingsDetailScreen(
