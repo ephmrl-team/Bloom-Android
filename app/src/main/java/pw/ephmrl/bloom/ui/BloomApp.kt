@@ -34,6 +34,7 @@ import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.sdk.model.User
 import pw.ephmrl.bloom.sdk.storage.BloomStorage
 import pw.ephmrl.bloom.ui.auth.AuthFlow
+import pw.ephmrl.bloom.ui.chatlist.rememberChatsState
 import pw.ephmrl.bloom.ui.main.MainScreen
 
 private enum class SessionState {
@@ -76,8 +77,10 @@ fun BloomApp() {
             if (currentUser == null) {
                 SplashScreen()
             } else {
+                val chatsState = rememberChatsState(BloomSdk.client)
                 MainScreen(
                     user = currentUser,
+                    chatsState = chatsState,
                     onLogout = {
                         scope.launch {
                             withContext(Dispatchers.IO) {

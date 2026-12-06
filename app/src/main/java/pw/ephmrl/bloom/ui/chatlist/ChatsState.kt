@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
 import pw.ephmrl.bloom.sdk.BloomChatsListener
 import pw.ephmrl.bloom.sdk.BloomClient
 import pw.ephmrl.bloom.sdk.BloomMessagesListener
-import pw.ephmrl.bloom.sdk.BloomSdkException
 import pw.ephmrl.bloom.sdk.BloomTypingListener
 import pw.ephmrl.bloom.sdk.model.ChatResponse
 import pw.ephmrl.bloom.sdk.model.DecryptedMessageWithReply
@@ -39,12 +38,23 @@ class ChatsState {
 
     fun applyChats(chats: List<ChatResponse>) {
         val previous = this.chats.associateBy { it.id }
-        val merged = chats.map { chat ->
-            if (chat.lastMessage != null) {
-                chat
-            } else {
-                previous[chat.id]?.lastMessage?.let { chat.copy(lastMessage = it) } ?: chat
-            }
+        val merged = chats.distinctBy { it.id }.map { chat ->
+            val old = previous[chat.id]
+            chat.copy(
+                rawChat = chat.rawChat.copy(
+                    members = chat.rawChat.members ?: old?.rawChat?.members,
+                    handshake = chat.rawChat.handshake ?: old?.rawChat?.handshake,
+                    title = chat.rawChat.title ?: old?.rawChat?.title,
+                    createdAt = chat.rawChat.createdAt ?: old?.rawChat?.createdAt,
+                    online = chat.rawChat.online ?: old?.rawChat?.online,
+                    lastSeenAt = chat.rawChat.lastSeenAt ?: old?.rawChat?.lastSeenAt,
+                ),
+                me = chat.me ?: old?.me,
+                recipient = chat.recipient ?: old?.recipient,
+                lastMessage = chat.lastMessage ?: old?.lastMessage,
+                lastReadMessage = chat.lastReadMessage ?: old?.lastReadMessage,
+                lastReadMessageId = chat.lastReadMessageId ?: old?.lastReadMessageId,
+            )
         }
         this.chats = merged.sortedWith(
             compareByDescending<ChatResponse> {
@@ -112,6 +122,7 @@ fun rememberChatsState(client: BloomClient?): ChatsState {
 
     DisposableEffect(client, state) {
         if (client == null) {
+            state.fail()
             return@DisposableEffect onDispose { state.dispose() }
         }
 
@@ -127,11 +138,10 @@ fun rememberChatsState(client: BloomClient?): ChatsState {
         val job = scope.launch {
             try {
                 state.applyChats(client.getChats())
-            } catch (error: BloomSdkException.Decoding) {
-                state.fail()
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Throwable) {
+                state.fail()
             }
         }
 

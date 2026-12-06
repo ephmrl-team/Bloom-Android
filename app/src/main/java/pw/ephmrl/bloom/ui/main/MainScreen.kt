@@ -46,7 +46,7 @@ import pw.ephmrl.bloom.sdk.BloomConnectionListener
 import pw.ephmrl.bloom.sdk.model.User
 import pw.ephmrl.bloom.ui.chat.ChatScreen
 import pw.ephmrl.bloom.ui.chatlist.ChatListScreen
-import pw.ephmrl.bloom.ui.chatlist.rememberChatsState
+import pw.ephmrl.bloom.ui.chatlist.ChatsState
 import pw.ephmrl.bloom.ui.settings.SettingsDetailScreen
 import pw.ephmrl.bloom.ui.settings.SettingsRoute
 import pw.ephmrl.bloom.ui.settings.SettingsScreen
@@ -59,13 +59,13 @@ private const val TAB_SETTINGS = 2
 @Composable
 fun MainScreen(
     user: User,
+    chatsState: ChatsState,
     onLogout: () -> Unit,
 ) {
     var selectedTab by rememberSaveable { mutableIntStateOf(TAB_CHATS) }
     var settingsRoute by remember { mutableStateOf<SettingsRoute?>(null) }
     var openChatId by rememberSaveable { mutableStateOf<Int?>(null) }
     val client = BloomSdk.client
-    val chatsState = rememberChatsState(client)
     val isOnline = rememberIsOnline()
     var isConnected by remember(client) {
         mutableStateOf(client?.isWebSocketConnected() == true)
@@ -119,6 +119,7 @@ fun MainScreen(
         ChatScreen(
             chat = openChat,
             isTyping = openChat.id in chatsState.typingChatIds,
+            onMessageSent = chatsState::applyMessage,
             onBack = { openChatId = null },
         )
         return

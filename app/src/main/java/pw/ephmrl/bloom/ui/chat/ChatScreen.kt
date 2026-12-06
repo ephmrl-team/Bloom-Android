@@ -35,6 +35,7 @@ import kotlinx.coroutines.withContext
 import pw.ephmrl.bloom.BloomSdk
 import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.sdk.model.ChatResponse
+import pw.ephmrl.bloom.sdk.model.DecryptedMessageWithReply
 import pw.ephmrl.bloom.ui.components.BloomAvatar
 import pw.ephmrl.bloom.ui.components.ChatPresenceText
 import java.util.UUID
@@ -44,6 +45,7 @@ import java.util.UUID
 fun ChatScreen(
     chat: ChatResponse,
     isTyping: Boolean,
+    onMessageSent: (DecryptedMessageWithReply) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -140,7 +142,7 @@ fun ChatScreen(
                                         text,
                                         UUID.randomUUID().toString(),
                                     )
-                                }
+                                }.onSuccess(onMessageSent)
                             }
                         }
                     }
