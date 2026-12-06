@@ -39,4 +39,54 @@
     <string name="chat_header_connecting">Connecting…</string>
     <string name="chat_header_offline">No internet</string>
     <string name="chat_header_error">Connection error</string>
+
+    <string name="settings_back">Back</string>
+    <string name="settings_recovery_phrase">Recovery phrase</string>
+    <string name="settings_encryption_keys">Encryption keys</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_storage">Storage</string>
+    <string name="settings_about">About</string>
+    <string name="settings_logout">Log out</string>
+    <string name="settings_logout_title">Log out?</string>
+    <string name="settings_logout_message">Save your recovery phrase before you log out. Without it you cannot sign in again.</string>
+    <string name="settings_cancel">Cancel</string>
+
+    <string name="settings_profile_title">Profile</string>
+    <string name="settings_recovery_phrase_title">Recovery phrase</string>
+    <string name="settings_encryption_keys_title">Encryption keys</string>
+    <string name="settings_appearance_title">Appearance</string>
+    <string name="settings_storage_title">Storage</string>
+    <string name="settings_about_title">About</string>
+
+    <string name="settings_recovery_unavailable">The recovery phrase is not available on this device.</string>
+    <string name="settings_show_phrase">Show phrase</string>
+    <string name="settings_hide_phrase">Hide phrase</string>
+    <string name="settings_recovery_caption">Keep your recovery phrase safe. You will need it to recover your account if you lose all your devices.</string>
+
+    <string name="settings_no_keys">No keys available.</string>
+    <string name="settings_encryption_caption">Compare this fingerprint with a friend to verify your chats are end-to-end encrypted.</string>
+    <string name="settings_fingerprint_caption">Emoji fingerprint of all your encryption keys</string>
+    <string name="settings_copy_fingerprint">Copy fingerprint</string>
+    <string name="settings_copied">Copied</string>
+    <string name="settings_copy">Copy</string>
+    <string name="settings_ml_kem_fingerprint">ML-KEM-768 Fingerprint</string>
+    <string name="settings_x448_fingerprint">X448 Fingerprint</string>
+    <string name="settings_ed448_fingerprint">Ed448 Fingerprint</string>
+
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_appearance_caption">Theme changes apply instantly across the app.</string>
+
+    <string name="settings_documents">Documents</string>
+    <string name="settings_temporary_files">Temporary files</string>
+    <string name="settings_total">Total</string>
+    <string name="settings_clear_temporary">Clear temporary files</string>
+    <string name="settings_clear_temporary_title">Clear temporary files?</string>
+    <string name="settings_clear_temporary_message">Temporary files can be recreated by the app.</string>
+    <string name="settings_clear">Clear</string>
+
+    <string name="settings_version">Version %1$s (%2$d)</string>
+    <string name="settings_about_license">Bloom is free software distributed under the terms of the GNU General Public License, version 3.</string>
 </resources>
