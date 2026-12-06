@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bloom</string>
+
+    <string name="sdk_initialized">Bloom SDK initialized</string>
+    <string name="sdk_init_failed">Bloom SDK failed to initialize</string>
+    <string name="sdk_not_initialized">Bloom SDK not initialized</string>
+    <string name="sdk_not_initialized_detail">BloomApplication.onCreate() did not run.</string>
+    <string name="sdk_storage">Storage: %1$s</string>
+    <string name="sdk_log">Log: %1$s</string>
+    <string name="sdk_websocket">WebSocket connected: %1$s</string>
+    <string name="sdk_usage_hint">Call BloomSdk.client from any screen to use the SDK.</string>
+    <string name="sdk_failure_hint">Check the database key and app storage, then relaunch.</string>
+</resources>

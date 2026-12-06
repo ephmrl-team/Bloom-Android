@@ -1,0 +1,3 @@
+-keep class go.** { *; }
+-keep class client.** { *; }
+-keep class pw.ephmrl.bloom.sdk.** { *; }
