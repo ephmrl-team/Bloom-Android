@@ -118,8 +118,11 @@ fun MainScreen(
     if (openChat != null) {
         ChatScreen(
             chat = openChat,
+            currentUserId = user.id,
+            chatsState = chatsState,
+            isConnected = isConnected,
+            isOnline = isOnline,
             isTyping = openChat.id in chatsState.typingChatIds,
-            onMessageSent = chatsState::applyMessage,
             onBack = { openChatId = null },
         )
         return

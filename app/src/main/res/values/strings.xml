@@ -48,6 +48,24 @@
     <string name="chat_presence_last_seen">Last seen %1$s</string>
     <string name="chat_message_placeholder">Message</string>
     <string name="chat_send">Send</string>
+    <string name="chat_empty_title">No messages yet</string>
+    <string name="chat_empty_description">Send the first message to start the conversation.</string>
+    <string name="chat_load_failed">Couldn\'t load messages</string>
+    <string name="chat_load_failed_description">Check your connection and try again.</string>
+    <string name="chat_retry">Try again</string>
+    <string name="chat_day_today">Today</string>
+    <string name="chat_day_yesterday">Yesterday</string>
+    <string name="chat_reply">Reply</string>
+    <string name="chat_copy">Copy</string>
+    <string name="chat_copied">Copied</string>
+    <string name="chat_reply_message">Message</string>
+    <string name="chat_replying_to">Replying to</string>
+    <string name="chat_reply_cancel">Cancel reply</string>
+    <string name="chat_thread_title">Thread</string>
+    <string name="chat_thread_one_reply">1 reply</string>
+    <string name="chat_thread_replies">%1$d replies</string>
+    <string name="chat_thread_empty">No replies yet</string>
+    <string name="chat_scroll_to_bottom">Scroll to newest</string>
 
     <string name="chats_empty_title">No chats here yet</string>
     <string name="chats_empty_description">Chats you start will appear here.</string>

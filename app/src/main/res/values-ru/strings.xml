@@ -48,6 +48,24 @@
     <string name="chat_presence_last_seen">Был %1$s</string>
     <string name="chat_message_placeholder">Сообщение…</string>
     <string name="chat_send">Отправить</string>
+    <string name="chat_empty_title">Пока нет сообщений</string>
+    <string name="chat_empty_description">Отправьте первое сообщение, чтобы начать разговор.</string>
+    <string name="chat_load_failed">Не удалось загрузить сообщения</string>
+    <string name="chat_load_failed_description">Проверьте подключение и попробуйте снова.</string>
+    <string name="chat_retry">Повторить</string>
+    <string name="chat_day_today">Сегодня</string>
+    <string name="chat_day_yesterday">Вчера</string>
+    <string name="chat_reply">Ответить</string>
+    <string name="chat_copy">Копировать</string>
+    <string name="chat_copied">Скопировано</string>
+    <string name="chat_reply_message">Сообщение</string>
+    <string name="chat_replying_to">Ответ на</string>
+    <string name="chat_reply_cancel">Отменить ответ</string>
+    <string name="chat_thread_title">Ветка</string>
+    <string name="chat_thread_one_reply">1 ответ</string>
+    <string name="chat_thread_replies">Ответов: %1$d</string>
+    <string name="chat_thread_empty">Пока нет ответов</string>
+    <string name="chat_scroll_to_bottom">К последнему сообщению</string>
 
     <string name="chats_empty_title">Здесь пока нет чатов</string>
     <string name="chats_empty_description">Начатые вами чаты появятся здесь.</string>

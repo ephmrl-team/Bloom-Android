@@ -14,10 +14,13 @@ import kotlinx.coroutines.launch
 import pw.ephmrl.bloom.sdk.BloomChatsListener
 import pw.ephmrl.bloom.sdk.BloomClient
 import pw.ephmrl.bloom.sdk.BloomMessagesListener
+import pw.ephmrl.bloom.sdk.BloomMessagesSeenListener
 import pw.ephmrl.bloom.sdk.BloomTypingListener
 import pw.ephmrl.bloom.sdk.model.ChatResponse
 import pw.ephmrl.bloom.sdk.model.DecryptedMessageWithReply
+import pw.ephmrl.bloom.sdk.model.MessageSeenEvent
 import pw.ephmrl.bloom.sdk.model.TypingUpdateEvent
+import pw.ephmrl.bloom.ui.chat.MessagesState
 import java.time.Instant
 
 class ChatsState {
@@ -35,6 +38,15 @@ class ChatsState {
 
     private val handler = Handler(Looper.getMainLooper())
     private val typingExpiry = mutableMapOf<Int, Runnable>()
+    private var activeMessages: MessagesState? = null
+
+    fun attachMessages(state: MessagesState) {
+        activeMessages = state
+    }
+
+    fun detachMessages(state: MessagesState) {
+        if (activeMessages === state) activeMessages = null
+    }
 
     fun applyChats(chats: List<ChatResponse>) {
         val previous = this.chats.associateBy { it.id }
@@ -72,6 +84,7 @@ class ChatsState {
 
     fun applyMessage(message: DecryptedMessageWithReply) {
         val chatId = message.chatId ?: return
+        activeMessages?.takeIf { it.chatId == chatId }?.receive(message)
         val index = chats.indexOfFirst { it.id == chatId }
         if (index == -1) return
 
@@ -84,9 +97,14 @@ class ChatsState {
         }
     }
 
+    fun applySeen(event: MessageSeenEvent) {
+        activeMessages?.takeIf { it.chatId == event.chatId }?.applySeen(event)
+    }
+
     fun applyTyping(event: TypingUpdateEvent) {
         if (event.chatId <= 0) return
 
+        activeMessages?.takeIf { it.chatId == event.chatId }?.setPeerTyping(event.isTyping)
         clearTyping(event.chatId)
         if (!event.isTyping) return
 
@@ -103,10 +121,12 @@ class ChatsState {
         typingExpiry.values.forEach(handler::removeCallbacks)
         typingExpiry.clear()
         typingChatIds = emptySet()
+        activeMessages?.setPeerTyping(false)
     }
 
     fun dispose() {
         clearTyping()
+        activeMessages = null
     }
 
     private fun clearTyping(chatId: Int) {
@@ -128,10 +148,12 @@ fun rememberChatsState(client: BloomClient?): ChatsState {
 
         val chatsListener = BloomChatsListener { state.applyChats(it) }
         val messagesListener = BloomMessagesListener { state.applyMessage(it) }
+        val messagesSeenListener = BloomMessagesSeenListener { state.applySeen(it) }
         val typingListener = BloomTypingListener { state.applyTyping(it) }
 
         client.registerChatsListener(chatsListener)
         client.registerMessagesListener(messagesListener)
+        client.registerMessagesSeenListener(messagesSeenListener)
         client.registerTypingListener(typingListener)
         client.startChatsSync()
 
@@ -149,6 +171,7 @@ fun rememberChatsState(client: BloomClient?): ChatsState {
             job.cancel()
             client.registerChatsListener(null)
             client.registerMessagesListener(null)
+            client.registerMessagesSeenListener(null)
             client.registerTypingListener(null)
             client.stopChatsSync()
             state.dispose()

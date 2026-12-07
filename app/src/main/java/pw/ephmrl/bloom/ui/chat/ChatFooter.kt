@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -30,10 +31,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import pw.ephmrl.bloom.R
@@ -45,10 +49,12 @@ fun ChatFooter(
     onTypingStart: () -> Unit,
     onTypingStop: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    focusRequester: FocusRequester? = null,
 ) {
     var text by rememberSaveable(chatId) { mutableStateOf("") }
     var focused by remember { mutableStateOf(false) }
-    val sendEnabled = text.isNotBlank()
+    val sendEnabled = enabled && text.isNotBlank()
 
     LaunchedEffect(focused, sendEnabled) {
         if (!focused || !sendEnabled) {
@@ -74,19 +80,19 @@ fun ChatFooter(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = 12.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.Bottom,
         ) {
             Surface(
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 44.dp),
-                shape = RoundedCornerShape(22.dp),
+                    .heightIn(min = 48.dp),
+                shape = RoundedCornerShape(24.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
             ) {
                 Box(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     BasicTextField(
@@ -94,12 +100,24 @@ fun ChatFooter(
                         onValueChange = { text = it },
                         modifier = Modifier
                             .fillMaxWidth()
+                            .then(
+                                if (focusRequester != null) {
+                                    Modifier.focusRequester(focusRequester)
+                                } else {
+                                    Modifier
+                                },
+                            )
                             .onFocusChanged { focused = it.isFocused },
+                        enabled = enabled,
                         textStyle = MaterialTheme.typography.bodyLarge.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                         ),
                         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                        minLines = 1,
                         maxLines = 5,
+                        keyboardOptions = KeyboardOptions(
+                            capitalization = KeyboardCapitalization.Sentences,
+                        ),
                         decorationBox = { innerTextField ->
                             Box(
                                 modifier = Modifier.heightIn(min = 24.dp),
@@ -130,7 +148,7 @@ fun ChatFooter(
                         text = ""
                         onTypingStop()
                     },
-                    modifier = Modifier.size(44.dp),
+                    modifier = Modifier.size(48.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary,
