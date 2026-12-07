@@ -76,6 +76,19 @@
     <string name="chats_sent">Отправлено</string>
     <string name="chats_read">Прочитано</string>
 
+    <string name="new_message_title">Новое сообщение</string>
+    <string name="new_message_close">Закрыть</string>
+    <string name="new_message_search_people">Поиск людей</string>
+    <string name="new_message_clear_search">Очистить поиск</string>
+    <string name="new_message_find_people">Найти людей</string>
+    <string name="new_message_find_people_description">Начните вводить имя для поиска.</string>
+    <string name="new_message_no_people">Никого не найдено</string>
+    <string name="new_message_no_people_description">Попробуйте изменить запрос.</string>
+    <string name="new_message_load_failed">Не удалось загрузить людей</string>
+    <string name="new_message_load_failed_description">Проверьте подключение и попробуйте снова.</string>
+    <string name="new_message_retry">Повторить</string>
+    <string name="new_message_username">\@%1$s</string>
+
     <string name="settings_back">Назад</string>
     <string name="settings_recovery_phrase">Фраза восстановления</string>
     <string name="settings_encryption_keys">Ключи шифрования</string>

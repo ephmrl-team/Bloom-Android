@@ -19,7 +19,9 @@ import pw.ephmrl.bloom.sdk.BloomTypingListener
 import pw.ephmrl.bloom.sdk.model.ChatResponse
 import pw.ephmrl.bloom.sdk.model.DecryptedMessageWithReply
 import pw.ephmrl.bloom.sdk.model.MessageSeenEvent
+import pw.ephmrl.bloom.sdk.model.RawChat
 import pw.ephmrl.bloom.sdk.model.TypingUpdateEvent
+import pw.ephmrl.bloom.sdk.model.User
 import pw.ephmrl.bloom.ui.chat.MessagesState
 import java.time.Instant
 
@@ -39,6 +41,12 @@ class ChatsState {
     private val handler = Handler(Looper.getMainLooper())
     private val typingExpiry = mutableMapOf<Int, Runnable>()
     private var activeMessages: MessagesState? = null
+    private val pendingChats = mutableMapOf<Int, ChatResponse>()
+    private var nextPendingChatId = -1
+
+    private val chatOrder = compareByDescending<ChatResponse> {
+        it.lastMessage?.date ?: it.createdAt ?: Instant.EPOCH
+    }.thenByDescending { it.id }
 
     fun attachMessages(state: MessagesState) {
         activeMessages = state
@@ -68,11 +76,42 @@ class ChatsState {
                 lastReadMessageId = chat.lastReadMessageId ?: old?.lastReadMessageId,
             )
         }
-        this.chats = merged.sortedWith(
-            compareByDescending<ChatResponse> {
-                it.lastMessage?.date ?: it.createdAt ?: Instant.EPOCH
-            }.thenByDescending { it.id },
+        this.chats = merged.sortedWith(chatOrder)
+        hasLoaded = true
+        hasError = false
+    }
+
+    fun findPendingChat(userId: String): ChatResponse? =
+        pendingChats.values.firstOrNull { it.recipient?.id == userId }
+
+    fun createPendingChat(recipient: User, me: User?): ChatResponse {
+        findPendingChat(recipient.id)?.let { return it }
+
+        val tempId = nextPendingChatId
+        nextPendingChatId -= 1
+        val chat = ChatResponse(
+            rawChat = RawChat(
+                id = tempId,
+                members = listOf(recipient),
+                type = "direct",
+                createdAt = Instant.now(),
+            ),
+            me = me,
+            recipient = recipient,
         )
+        pendingChats[tempId] = chat
+        return chat
+    }
+
+    fun promotePendingChat(oldId: Int, created: ChatResponse) {
+        pendingChats.remove(oldId)
+        val index = chats.indexOfFirst { it.id == created.id }
+        val updated = if (index >= 0) {
+            chats.toMutableList().also { it[index] = created }
+        } else {
+            listOf(created) + chats
+        }
+        chats = updated.sortedWith(chatOrder)
         hasLoaded = true
         hasError = false
     }
@@ -126,6 +165,7 @@ class ChatsState {
 
     fun dispose() {
         clearTyping()
+        pendingChats.clear()
         activeMessages = null
     }
 

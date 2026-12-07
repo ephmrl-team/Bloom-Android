@@ -97,6 +97,10 @@ fun ChatScreen(
             initialChat = chat,
             backend = client,
             currentUserId = currentUserId,
+            pendingRecipient = if (chat.id < 0) chat.recipient else null,
+            onChatCreated = { oldId, created ->
+                chatsState.promotePendingChat(oldId, created)
+            },
             onMessageSent = { _, message -> chatsState.applyMessage(message) },
         )
     }
@@ -130,14 +134,15 @@ fun ChatScreen(
     }
     LaunchedEffect(state) { state.load() }
 
-    LaunchedEffect(client, chat.id) {
-        if (chat.id <= 0) return@LaunchedEffect
-        runCatching { client.openChat(chat.id) }
+    LaunchedEffect(client, state.chatId) {
+        val activeChatId = state.chatId
+        if (activeChatId <= 0) return@LaunchedEffect
+        runCatching { client.openChat(activeChatId) }
         try {
             awaitCancellation()
         } finally {
             withContext(NonCancellable) {
-                runCatching { client.closeChat(chat.id) }
+                runCatching { client.closeChat(activeChatId) }
             }
         }
     }
@@ -150,18 +155,24 @@ fun ChatScreen(
         }
     }
 
-    DisposableEffect(activity, client, state, chat.id) {
+    DisposableEffect(activity, client, state, state.chatId) {
         if (activity == null) return@DisposableEffect onDispose {}
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_RESUME -> {
-                    scope.launch { runCatching { client.openChat(chat.id) } }
+                    val activeChatId = state.chatId
+                    if (activeChatId > 0) {
+                        scope.launch { runCatching { client.openChat(activeChatId) } }
+                    }
                     state.sync()
                     state.retryUnsentMessages()
                 }
 
                 Lifecycle.Event.ON_PAUSE -> {
-                    scope.launch { runCatching { client.closeChat(chat.id) } }
+                    val activeChatId = state.chatId
+                    if (activeChatId > 0) {
+                        scope.launch { runCatching { client.closeChat(activeChatId) } }
+                    }
                 }
 
                 else -> Unit
@@ -240,7 +251,7 @@ fun ChatScreen(
                     ReplyBanner(target = target, onCancel = state::cancelReply)
                 }
                 ChatFooter(
-                    chatId = chat.id,
+                    chatId = state.chatId,
                     enabled = !(state.messages.isEmpty() && (state.isLoading || state.loadFailed)),
                     focusRequester = focusRequester,
                     onSend = { text ->

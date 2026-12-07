@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -43,10 +44,12 @@ import pw.ephmrl.bloom.BloomSdk
 import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.sdk.BloomBackgroundErrorListener
 import pw.ephmrl.bloom.sdk.BloomConnectionListener
+import pw.ephmrl.bloom.sdk.model.ChatResponse
 import pw.ephmrl.bloom.sdk.model.User
 import pw.ephmrl.bloom.ui.chat.ChatScreen
 import pw.ephmrl.bloom.ui.chatlist.ChatListScreen
 import pw.ephmrl.bloom.ui.chatlist.ChatsState
+import pw.ephmrl.bloom.ui.newmessage.NewMessageScreen
 import pw.ephmrl.bloom.ui.settings.SettingsDetailScreen
 import pw.ephmrl.bloom.ui.settings.SettingsRoute
 import pw.ephmrl.bloom.ui.settings.SettingsScreen
@@ -65,6 +68,8 @@ fun MainScreen(
     var selectedTab by rememberSaveable { mutableIntStateOf(TAB_CHATS) }
     var settingsRoute by remember { mutableStateOf<SettingsRoute?>(null) }
     var openChatId by rememberSaveable { mutableStateOf<Int?>(null) }
+    var pendingChat by remember { mutableStateOf<ChatResponse?>(null) }
+    var showNewMessage by rememberSaveable { mutableStateOf(false) }
     val client = BloomSdk.client
     val isOnline = rememberIsOnline()
     var isConnected by remember(client) {
@@ -105,14 +110,41 @@ fun MainScreen(
         hasError = hasError || chatsState.hasError,
     )
     val detailRoute = settingsRoute
-    val openChat = openChatId?.let { id -> chatsState.chats.firstOrNull { it.id == id } }
+    val openChat = openChatId?.let { id ->
+        chatsState.chats.firstOrNull { it.id == id }
+            ?: pendingChat?.takeIf { it.id == id }
+    }
 
-    BackHandler(enabled = detailRoute != null && openChat == null) {
+    BackHandler(enabled = detailRoute != null && openChat == null && !showNewMessage) {
         settingsRoute = null
     }
 
     BackHandler(enabled = openChat != null) {
+        if (pendingChat?.id == openChatId) pendingChat = null
         openChatId = null
+    }
+
+    if (showNewMessage) {
+        NewMessageScreen(
+            client = client,
+            onClose = { showNewMessage = false },
+            onUserSelected = { selected ->
+                val existing = chatsState.chats.firstOrNull {
+                    it.recipient?.id == selected.id
+                }
+                if (existing != null) {
+                    pendingChat = null
+                    openChatId = existing.id
+                } else {
+                    val pending = chatsState.findPendingChat(selected.id)
+                        ?: chatsState.createPendingChat(selected, user)
+                    pendingChat = pending
+                    openChatId = pending.id
+                }
+                showNewMessage = false
+            },
+        )
+        return
     }
 
     if (openChat != null) {
@@ -123,7 +155,10 @@ fun MainScreen(
             isConnected = isConnected,
             isOnline = isOnline,
             isTyping = openChat.id in chatsState.typingChatIds,
-            onBack = { openChatId = null },
+            onBack = {
+                if (pendingChat?.id == openChatId) pendingChat = null
+                openChatId = null
+            },
         )
         return
     }
@@ -135,6 +170,15 @@ fun MainScreen(
             when {
                 selectedTab == TAB_CHATS -> CenterAlignedTopAppBar(
                     title = { ChatHeader(state = headerState) },
+                    navigationIcon = {
+                        FilledTonalIconButton(onClick = { showNewMessage = true }) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_search),
+                                contentDescription = stringResource(R.string.new_message_search_people),
+                                modifier = Modifier.size(22.dp),
+                            )
+                        }
+                    },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.background,
                     ),

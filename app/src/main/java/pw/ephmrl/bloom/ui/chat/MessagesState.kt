@@ -107,6 +107,12 @@ class MessagesState(
     private var nextPendingId = -1
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
+    init {
+        if (initialChatId < 0) {
+            hasLoadedOnce = true
+        }
+    }
+
     val newestRenderId: String?
         get() = messages.lastOrNull()?.renderId
 
@@ -142,7 +148,14 @@ class MessagesState(
     // ---------------------------------------------------------------- loading
 
     fun load() {
-        if (chatId < 0) return
+        if (chatId < 0) {
+            // A pending chat has no server-side history yet. Mark the local empty
+            // state as loaded so the chat screen shows its empty state instead of
+            // a permanent skeleton.
+            hasLoadedOnce = true
+            isLoading = false
+            return
+        }
         scope.launch {
             isLoading = true
             loadFailed = false
