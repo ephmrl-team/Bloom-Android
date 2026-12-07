@@ -96,7 +96,8 @@ data class DecryptedMessage(
     val thread: MessageThreadInfo? = null,
 ) {
     val date: Instant
-        get() = createdAt ?: Instant.ofEpochMilli(timestamp)
+        get() = createdAt?.takeIf { it.isAfter(Instant.EPOCH) }
+            ?: Instant.ofEpochMilli(timestamp)
 
     companion object {
         fun fromJson(json: JSONObject): DecryptedMessage = DecryptedMessage(

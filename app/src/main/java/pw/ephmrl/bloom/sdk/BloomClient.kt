@@ -259,7 +259,7 @@ class BloomClient private constructor(
         content: String,
         clientMessageId: String,
     ): DecryptedMessageWithReply = run {
-        parse(
+        val response = parse(
             sdk.sendMessageWithClientID(
                 null,
                 chatId.toLong(),
@@ -269,6 +269,8 @@ class BloomClient private constructor(
             ),
             DecryptedMessageWithReply::fromJson,
         )
+        Log.d(TAG, "sendMessage response: ${describeMessage(response)}")
+        response
     }
 
     suspend fun markMessagesSeen(chatId: Int, messageIds: List<Int>) = run {
@@ -451,6 +453,7 @@ class BloomClient private constructor(
                 Log.e(TAG, "message payload decode failed", error)
                 return
             }
+            Log.d(TAG, "WS message: ${describeMessage(message)}")
             dispatch { listener.onNewMessage(message) }
         }
     }
@@ -513,6 +516,14 @@ class BloomClient private constructor(
             dispatch { listener.onBackgroundError(BloomSdkException.Background(message)) }
         }
     }
+
+    private fun describeMessage(message: DecryptedMessageWithReply): String =
+        "id=${message.id}, chatId=${message.chatId}, " +
+            "clientMessageId=${message.clientMessageId}, authorId=${message.authorId}, " +
+            "timestamp=${message.timestamp}, createdAt=${message.createdAt}, " +
+            "date=${message.date}, threadRootId=${message.threadRootId}, " +
+            "replyToId=${message.replyTo?.id}, seenAt=${message.seenAt}, " +
+            "contentLength=${message.content.length}"
 
     private fun dispatch(action: () -> Unit) {
         mainHandler.post {
