@@ -13,13 +13,6 @@ import pw.ephmrl.bloom.sdk.model.User
 
 private const val SEARCH_DEBOUNCE_MS = 250L
 
-/**
- * State for the "New message" people search screen.
- *
- * The query is debounced by 250 ms, and the caller restarts [search] whenever
- * [normalizedQuery] or [retryKey] changes. A cancelled search never updates the
- * visible result list.
- */
 class NewMessageState(
     private val client: BloomClient?,
 ) {
@@ -82,8 +75,6 @@ class NewMessageState(
         } catch (error: CancellationException) {
             throw error
         } catch (error: Throwable) {
-            // The backend answers 404 "not_found" for a valid query with no matches.
-            // That is an empty result, not a connection problem.
             users = emptyList()
             loadFailed = !error.isNotFound()
         } finally {

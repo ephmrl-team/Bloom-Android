@@ -26,10 +26,6 @@ enum class MessageStatus {
     Read,
 }
 
-/**
- * The Android counterpart of the iOS `MessagesStore`. It owns the message list,
- * loading, sending, receipts, typing and threads for one chat.
- */
 class MessagesState(
     initialChatId: Int,
     initialChat: ChatResponse?,
@@ -145,13 +141,8 @@ class MessagesState(
         return maxOf(item.threadReplyCount ?: 0, loaded)
     }
 
-    // ---------------------------------------------------------------- loading
-
     fun load() {
         if (chatId < 0) {
-            // A pending chat has no server-side history yet. Mark the local empty
-            // state as loaded so the chat screen shows its empty state instead of
-            // a permanent skeleton.
             hasLoadedOnce = true
             isLoading = false
             return
@@ -279,8 +270,6 @@ class MessagesState(
             ?: 0
     }
 
-    // ---------------------------------------------------------------- receive
-
     fun receive(message: DecryptedMessageWithReply) {
         val incomingChatId = message.chatId
         if (incomingChatId != null && incomingChatId != chatId) return
@@ -345,8 +334,6 @@ class MessagesState(
         if (message.id > 0) lastSeenId = maxOf(lastSeenId, message.id)
     }
 
-    // ---------------------------------------------------------------- seen
-
     fun markIncomingAsSeen() {
         if (chatId <= 0) return
         val lastIncomingId = messages
@@ -399,8 +386,6 @@ class MessagesState(
             Log.e(TAG, "mark seen failed", error)
         }
     }
-
-    // ---------------------------------------------------------------- send
 
     fun send(text: String) {
         val body = text.trim()
@@ -567,8 +552,6 @@ class MessagesState(
         onChatCreated?.invoke(oldId, created)
     }
 
-    // ---------------------------------------------------------------- typing
-
     fun setPeerTyping(typing: Boolean) {
         if (chatId < 0) return
         if (typing) beginTyping() else endTyping()
@@ -632,8 +615,6 @@ class MessagesState(
             }
         }
     }
-
-    // ---------------------------------------------------------------- threads
 
     fun loadThread(messageId: Int, count: Int = THREAD_PAGE_SIZE) {
         if (chatId <= 0 || messageId <= 0) return
@@ -750,8 +731,6 @@ class MessagesState(
         return root
     }
 
-    // ---------------------------------------------------------------- list ops
-
     private fun appendItem(item: MessageItem) {
         val list = messages.toMutableList()
         if (!item.isTyping) {
@@ -857,8 +836,6 @@ class MessagesState(
         }
         rebuildRows()
     }
-
-    // ---------------------------------------------------------------- appearance
 
     fun markAppearing(renderId: String) {
         appearingIds = appearingIds + renderId

@@ -7,10 +7,6 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.UUID
 
-/**
- * One message row. The shape mirrors the iOS `MessageItem` so the feed, replies,
- * receipts and threads behave the same way on both clients.
- */
 data class MessageItem(
     val id: Int,
     val clientMessageId: String? = null,
@@ -45,7 +41,6 @@ data class MessageItem(
     fun withThreadRootId(root: Int): MessageItem =
         if (threadRootId == root) this else copy(threadRootId = root)
 
-    /** Merges a server copy into the row already on screen. */
     fun merging(
         message: DecryptedMessageWithReply,
         currentUserId: String,
