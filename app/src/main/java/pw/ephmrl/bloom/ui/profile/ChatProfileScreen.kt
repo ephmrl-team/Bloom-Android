@@ -20,10 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -52,10 +48,8 @@ fun ChatProfileScreen(
     val fingerprint = remember(user) { profileFingerprint(user) }
 
     Scaffold(
-        modifier = modifier
-            .fillMaxSize()
-            .profileBackground(),
-        containerColor = Color.Transparent,
+        modifier = modifier.fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             TopAppBar(
@@ -69,7 +63,7 @@ fun ChatProfileScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent,
+                    containerColor = MaterialTheme.colorScheme.background,
                 ),
             )
         },
@@ -104,33 +98,5 @@ fun ChatProfileScreen(
 
             Spacer(Modifier.height(28.dp))
         }
-    }
-}
-
-@Composable
-private fun Modifier.profileBackground(): Modifier {
-    val colors = MaterialTheme.colorScheme
-    return drawBehind {
-        drawRect(
-            brush = Brush.verticalGradient(
-                colorStops = arrayOf(
-                    0f to colors.primaryContainer.copy(alpha = 0.6f),
-                    0.38f to colors.surface,
-                    1f to colors.background,
-                ),
-            ),
-        )
-        drawCircle(
-            brush = Brush.radialGradient(
-                colors = listOf(
-                    colors.secondaryContainer.copy(alpha = 0.5f),
-                    Color.Transparent,
-                ),
-                center = Offset(size.width * 0.84f, size.height * 0.06f),
-                radius = size.width * 0.9f,
-            ),
-            radius = size.width * 0.9f,
-            center = Offset(size.width * 0.84f, size.height * 0.06f),
-        )
     }
 }
