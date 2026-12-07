@@ -1,6 +1,6 @@
 package pw.ephmrl.bloom.ui.auth
 
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,16 +21,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
+import pw.ephmrl.bloom.R
 
 @Composable
 internal fun WelcomePageContent(page: Int) {
@@ -71,19 +69,15 @@ internal fun WelcomePageContent(page: Int) {
 
 @Composable
 private fun LogoCard() {
-    Surface(
-        modifier = Modifier.size(180.dp),
-        shape = RoundedCornerShape(40.dp),
-        color = MaterialTheme.colorScheme.primaryContainer,
-    ) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            BloomMark(
-                modifier = Modifier.size(108.dp),
-                petalColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                centerColor = MaterialTheme.colorScheme.primary,
-            )
-        }
-    }
+    Image(
+        painter = painterResource(R.drawable.giant_logo),
+        contentDescription = null,
+        contentScale = ContentScale.FillBounds,
+        modifier = Modifier
+            .size(180.dp)
+            .shadow(elevation = 20.dp, shape = RoundedCornerShape(44.dp))
+            .clip(RoundedCornerShape(44.dp)),
+    )
 }
 
 @Composable
@@ -118,37 +112,5 @@ private fun FeatureCard(page: Int) {
                 tint = content,
             )
         }
-    }
-}
-
-@Composable
-private fun BloomMark(
-    modifier: Modifier,
-    petalColor: Color,
-    centerColor: Color,
-) {
-    Canvas(modifier) {
-        val radius = size.minDimension / 2f
-        val center = Offset(size.width / 2f, size.height / 2f)
-        val petalRadius = radius * 0.29f
-        val orbit = radius * 0.52f
-
-        repeat(6) { index ->
-            val angle = index * PI / 3.0 - PI / 2.0
-            drawCircle(
-                color = petalColor,
-                radius = petalRadius,
-                center = Offset(
-                    center.x + (orbit * cos(angle)).toFloat(),
-                    center.y + (orbit * sin(angle)).toFloat(),
-                ),
-            )
-        }
-
-        drawCircle(
-            color = centerColor,
-            radius = radius * 0.18f,
-            center = center,
-        )
     }
 }
