@@ -1,30 +1,11 @@
 package pw.ephmrl.bloom.ui.main
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -33,15 +14,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import pw.ephmrl.bloom.BloomSdk
-import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.sdk.BloomBackgroundErrorListener
 import pw.ephmrl.bloom.sdk.BloomConnectionListener
 import pw.ephmrl.bloom.sdk.model.ChatResponse
@@ -54,11 +28,6 @@ import pw.ephmrl.bloom.ui.settings.SettingsDetailScreen
 import pw.ephmrl.bloom.ui.settings.SettingsRoute
 import pw.ephmrl.bloom.ui.settings.SettingsScreen
 
-private const val TAB_SAVED = 0
-private const val TAB_CHATS = 1
-private const val TAB_SETTINGS = 2
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(
     user: User,
@@ -167,105 +136,22 @@ fun MainScreen(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
-            when {
-                selectedTab == TAB_CHATS -> CenterAlignedTopAppBar(
-                    title = { ChatHeader(state = headerState) },
-                    navigationIcon = {
-                        FilledTonalIconButton(onClick = { showNewMessage = true }) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_search),
-                                contentDescription = stringResource(R.string.new_message_search_people),
-                                modifier = Modifier.size(22.dp),
-                            )
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                    ),
-                )
-
-                selectedTab == TAB_SETTINGS && detailRoute != null -> CenterAlignedTopAppBar(
-                    title = {
-                        Text(
-                            text = stringResource(detailRoute.titleRes),
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                        )
-                    },
-                    navigationIcon = {
-                        IconButton(onClick = { settingsRoute = null }) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_arrow_back),
-                                contentDescription = stringResource(R.string.settings_back),
-                            )
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                    ),
-                )
-
-                else -> CenterAlignedTopAppBar(
-                    title = {
-                        Text(
-                            text = stringResource(tabTitle(selectedTab)),
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                        )
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                    ),
-                )
-            }
+            MainTopBar(
+                selectedTab = selectedTab,
+                detailRoute = detailRoute,
+                headerState = headerState,
+                onNewMessage = { showNewMessage = true },
+                onBack = { settingsRoute = null },
+            )
         },
         bottomBar = {
-            NavigationBar(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ) {
-                NavigationBarItem(
-                    selected = selectedTab == TAB_SAVED,
-                    onClick = {
-                        selectedTab = TAB_SAVED
-                        settingsRoute = null
-                    },
-                    icon = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_saved),
-                            contentDescription = null,
-                        )
-                    },
-                    label = { Text(stringResource(R.string.nav_saved)) },
-                )
-                NavigationBarItem(
-                    selected = selectedTab == TAB_CHATS,
-                    onClick = {
-                        selectedTab = TAB_CHATS
-                        settingsRoute = null
-                    },
-                    icon = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_chat),
-                            contentDescription = null,
-                        )
-                    },
-                    label = { Text(stringResource(R.string.nav_chats)) },
-                )
-                NavigationBarItem(
-                    selected = selectedTab == TAB_SETTINGS,
-                    onClick = {
-                        selectedTab = TAB_SETTINGS
-                        settingsRoute = null
-                    },
-                    icon = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_settings),
-                            contentDescription = null,
-                        )
-                    },
-                    label = { Text(stringResource(R.string.nav_settings)) },
-                )
-            }
+            MainBottomBar(
+                selectedTab = selectedTab,
+                onSelectTab = { tab ->
+                    selectedTab = tab
+                    settingsRoute = null
+                },
+            )
         },
     ) { padding ->
         when {
@@ -292,56 +178,4 @@ fun MainScreen(
             )
         }
     }
-}
-
-@Composable
-private fun SavedTab(modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = 24.dp, vertical = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Surface(
-            modifier = Modifier.size(96.dp),
-            shape = CircleShape,
-            color = MaterialTheme.colorScheme.primaryContainer,
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_saved),
-                    contentDescription = null,
-                    modifier = Modifier.size(44.dp),
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
-            }
-        }
-
-        Spacer(Modifier.height(24.dp))
-
-        Text(
-            text = stringResource(R.string.saved_empty_title),
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center,
-        )
-
-        Spacer(Modifier.height(8.dp))
-
-        Text(
-            text = stringResource(R.string.saved_empty_description),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.widthIn(max = 320.dp),
-        )
-    }
-}
-
-private fun tabTitle(tab: Int): Int = when (tab) {
-    TAB_SAVED -> R.string.nav_saved
-    TAB_CHATS -> R.string.nav_chats
-    else -> R.string.nav_settings
 }
