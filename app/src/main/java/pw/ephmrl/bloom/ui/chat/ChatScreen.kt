@@ -3,7 +3,9 @@ package pw.ephmrl.bloom.ui.chat
 import android.content.Context
 import android.content.ContextWrapper
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,8 +33,12 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,6 +62,7 @@ import pw.ephmrl.bloom.sdk.model.ChatResponse
 import pw.ephmrl.bloom.ui.chatlist.ChatsState
 import pw.ephmrl.bloom.ui.components.BloomAvatar
 import pw.ephmrl.bloom.ui.components.ChatPresenceText
+import pw.ephmrl.bloom.ui.profile.ChatProfileScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -104,6 +111,7 @@ fun ChatScreen(
             onMessageSent = { _, message -> chatsState.applyMessage(message) },
         )
     }
+    var showProfile by rememberSaveable(chat.id) { mutableStateOf(false) }
 
     val name = chat.title
         ?: chat.recipient?.displayName
@@ -182,6 +190,10 @@ fun ChatScreen(
         onDispose { activity.lifecycle.removeObserver(observer) }
     }
 
+    BackHandler(enabled = showProfile) {
+        showProfile = false
+    }
+
     val threadRoot = state.threadRootId
     if (threadRoot != null) {
         ChatThreadScreen(
@@ -194,6 +206,21 @@ fun ChatScreen(
         return
     }
 
+    if (showProfile) {
+        val recipient = chat.recipient
+        if (recipient != null) {
+            ChatProfileScreen(
+                user = recipient,
+                isOnline = chat.online,
+                isTyping = isTyping || state.peerIsTyping,
+                lastSeenAt = chat.lastSeenAt,
+                onBack = { showProfile = false },
+                modifier = modifier,
+            )
+            return
+        }
+    }
+
     Scaffold(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.background,
@@ -202,6 +229,13 @@ fun ChatScreen(
             TopAppBar(
                 title = {
                     Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(20.dp))
+                            .clickable(
+                                enabled = chat.recipient != null,
+                                onClickLabel = stringResource(R.string.profile_open),
+                                onClick = { showProfile = true },
+                            ),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
