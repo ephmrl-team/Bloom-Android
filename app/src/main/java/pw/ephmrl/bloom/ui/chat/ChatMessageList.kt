@@ -112,6 +112,20 @@ fun ChatMessageList(
         if (atBottom) listState.animateScrollToItem(0)
     }
 
+    LaunchedEffect(listState) {
+        androidx.compose.runtime.snapshotFlow {
+            listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset < 8
+        }
+            .distinctUntilChanged()
+            .collect(state::updateListAtBottom)
+    }
+
+    LaunchedEffect(state.scrollToBottomRequest) {
+        if (state.scrollToBottomRequest > 0) {
+            listState.animateScrollToItem(0)
+        }
+    }
+
     LaunchedEffect(listState, isThread) {
         snapshotFlowOf(listState)
             .distinctUntilChanged()

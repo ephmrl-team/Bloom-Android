@@ -90,6 +90,16 @@ class MessagesState(
     var unsentIds by mutableStateOf<Set<Int>>(emptySet())
         private set
 
+    var isListAtBottom by mutableStateOf(true)
+        private set
+
+    var scrollToBottomRequest by mutableIntStateOf(0)
+        private set
+
+    fun updateListAtBottom(value: Boolean) {
+        isListAtBottom = value
+    }
+
     private val pendingSeenIds = linkedSetOf<Int>()
     private val sentSeenIds = linkedSetOf<Int>()
     private var seenFlushJob: Job? = null
@@ -288,6 +298,8 @@ class MessagesState(
             return
         }
 
+        val isPeer = message.authorId.isNotEmpty() && message.authorId != currentUserId
+
         val typingIndex = messages.indexOfFirst { it.isTyping }
         if (typingIndex >= 0) {
             typingRemovalJob?.cancel()
@@ -304,11 +316,13 @@ class MessagesState(
             messages = messages.toMutableList().also { it[typingIndex] = item }
             noteSeen(message)
             rebuildRows()
+            if (isPeer && isListAtBottom) scrollToBottomRequest++
             markIncomingAsSeen()
             return
         }
 
         appendItem(MessageItem.fromSdk(message, currentUserId))
+        if (isPeer && isListAtBottom) scrollToBottomRequest++
         noteSeen(message)
         markIncomingAsSeen()
     }
