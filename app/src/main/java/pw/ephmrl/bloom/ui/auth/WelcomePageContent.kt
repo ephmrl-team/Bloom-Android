@@ -1,9 +1,6 @@
 package pw.ephmrl.bloom.ui.auth
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,18 +8,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -39,11 +30,7 @@ internal fun WelcomePageContent(page: Int) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        if (page == 0) {
-            LogoCard()
-        } else {
-            FeatureCard(page)
-        }
+        PageIcon(page)
 
         Spacer(Modifier.height(32.dp))
 
@@ -68,49 +55,13 @@ internal fun WelcomePageContent(page: Int) {
 }
 
 @Composable
-private fun LogoCard() {
-    Image(
-        painter = painterResource(R.drawable.giant_logo),
+private fun PageIcon(page: Int) {
+    Icon(
+        painter = painterResource(
+            if (page == 0) R.drawable.ic_bloom_logo else welcomePageIcon(page),
+        ),
         contentDescription = null,
-        contentScale = ContentScale.FillBounds,
-        modifier = Modifier
-            .size(180.dp)
-            .shadow(elevation = 20.dp, shape = RoundedCornerShape(44.dp))
-            .clip(RoundedCornerShape(44.dp)),
+        modifier = Modifier.size(if (page == 0) 108.dp else 96.dp),
+        tint = MaterialTheme.colorScheme.primary,
     )
-}
-
-@Composable
-private fun FeatureCard(page: Int) {
-    val container = when (page) {
-        1 -> MaterialTheme.colorScheme.primaryContainer
-        2 -> MaterialTheme.colorScheme.secondaryContainer
-        else -> MaterialTheme.colorScheme.tertiaryContainer
-    }
-    val content = when (page) {
-        1 -> MaterialTheme.colorScheme.onPrimaryContainer
-        2 -> MaterialTheme.colorScheme.onSecondaryContainer
-        else -> MaterialTheme.colorScheme.onTertiaryContainer
-    }
-
-    Surface(
-        modifier = Modifier.size(180.dp),
-        shape = RoundedCornerShape(40.dp),
-        color = container,
-    ) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Box(
-                modifier = Modifier
-                    .size(112.dp)
-                    .clip(CircleShape)
-                    .background(content.copy(alpha = 0.10f)),
-            )
-            Icon(
-                painter = painterResource(welcomePageIcon(page)),
-                contentDescription = null,
-                modifier = Modifier.size(84.dp),
-                tint = content,
-            )
-        }
-    }
 }
