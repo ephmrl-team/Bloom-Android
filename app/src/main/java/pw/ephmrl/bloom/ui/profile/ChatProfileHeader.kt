@@ -27,6 +27,7 @@ internal fun ChatProfileHeader(
     isOnline: Boolean,
     isTyping: Boolean,
     lastSeenAt: Instant?,
+    showPresence: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val fallback = stringResource(R.string.main_unknown_user)
@@ -68,12 +69,14 @@ internal fun ChatProfileHeader(
             )
         }
 
-        Spacer(Modifier.height(6.dp))
+        if (showPresence) {
+            Spacer(Modifier.height(6.dp))
 
-        ChatPresenceText(
-            isOnline = isOnline,
-            isTyping = isTyping,
-            lastSeenAt = lastSeenAt,
-        )
+            ChatPresenceText(
+                isOnline = isOnline,
+                isTyping = isTyping,
+                lastSeenAt = lastSeenAt,
+            )
+        }
     }
 }
