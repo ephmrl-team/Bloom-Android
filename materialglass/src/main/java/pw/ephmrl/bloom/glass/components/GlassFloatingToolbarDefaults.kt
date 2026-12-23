@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.FloatingToolbarColors
-import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -27,8 +26,8 @@ object GlassFloatingToolbarDefaults {
      * The component's minimum height: a medium FAB's, so the pill sits
      * centered in it. A bigger FAB makes it taller.
      */
-    val ContainerHeight = 80.dp
-    val PillHeight = FloatingToolbarDefaults.ContainerSize
+    val ContainerHeight = 52.dp
+    val PillHeight = 52.dp
     val PillContentPadding = 4.dp
 
     /**
@@ -36,7 +35,7 @@ object GlassFloatingToolbarDefaults {
      * height less its content padding top and bottom, so the selection sits
      * concentric in it, close to the glass's edge.
      */
-    val ItemHeight = 56.dp
+    val ItemHeight = 44.dp
 
     /**
      * The selected item is wider, so its pill is roomy, and the rest are
@@ -83,9 +82,8 @@ object GlassFloatingToolbarDefaults {
     const val TintAlpha = 0.75f
 
     /**
-     * Sized ([sizedFor]) for the smaller of the pill and a [fabSize] FAB: the
-     * Baseline FAB's 56dp, or the 64dp pill next to a bigger one. The pill
-     * and FAB merge, so they share one appearance.
+     * Sized ([sizedFor]) for the smaller of the 52dp pill and a [fabSize] FAB.
+     * The pill and FAB merge, so they share one appearance.
      */
     fun appearance(fabSize: GlassFabSize): GlassAppearance =
         GlassAppearance().sizedFor(minOf(PillHeight, fabSize.containerSize))
