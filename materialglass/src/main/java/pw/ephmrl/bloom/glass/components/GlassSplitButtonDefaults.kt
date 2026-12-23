@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import pw.ephmrl.bloom.glass.R
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -56,11 +58,9 @@ object GlassSplitButtonDefaults {
     const val ShoveDamping = 0.9f
 
     /**
-     * The split button's springs come from M3's standard motion scheme, not
-     * the expressive one the theme uses: same timing, almost no overshoot.
-     * It's a settled control that stays split, so it shouldn't wobble.
+     * The split button follows the Material 3 Expressive motion scheme.
      */
-    val MotionScheme: androidx.compose.material3.MotionScheme = androidx.compose.material3.MotionScheme.standard()
+    val MotionScheme: androidx.compose.material3.MotionScheme = androidx.compose.material3.MotionScheme.expressive()
 
     /** How the trailing side's corners, tint and icon move into and out of checked. */
     const val CheckedDamping = 0.9f
@@ -136,7 +136,7 @@ object GlassSplitButtonDefaults {
     /** M3's chevron: down, turning 180° to point up while checked. */
     val ChevronIcon: @Composable (progress: () -> Float) -> Unit = { progress ->
         Icon(
-            GlassIcons.KeyboardArrowDown,
+            painter = painterResource(R.drawable.ic_ios_chevron_bottom),
             contentDescription = null,
             modifier = Modifier.graphicsLayer { rotationZ = 180f * progress() },
         )

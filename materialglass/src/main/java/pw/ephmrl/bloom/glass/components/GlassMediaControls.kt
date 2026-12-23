@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import pw.ephmrl.bloom.glass.glass.GlassAppearance
 import pw.ephmrl.bloom.glass.glass.GlassGroup
 import pw.ephmrl.bloom.glass.glass.GlassScope
+import pw.ephmrl.bloom.glass.R
 import kotlin.math.roundToInt
 import androidx.compose.runtime.getValue
 
@@ -133,7 +134,7 @@ fun GlassScope.GlassMediaControls(
                 appearance = appearance,
                 onClick = onReplay,
             ) {
-                MediaIcon(GlassIcons.Replay10, "Replay 10 seconds", GlassMediaControlsDefaults.SideIconSize, colors.sideContentColor)
+                MediaIcon(R.drawable.ic_ios_arrow_turn_left, "Replay 10 seconds", GlassMediaControlsDefaults.SideIconSize, colors.sideContentColor)
             }
             MediaButton(
                 press = playPress,
@@ -153,7 +154,7 @@ fun GlassScope.GlassMediaControls(
             ) {
                 Crossfade(playing, animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()) { isPlaying ->
                     MediaIcon(
-                        icon = if (isPlaying) GlassIcons.Pause else GlassIcons.PlayArrow,
+                        icon = if (isPlaying) R.drawable.ic_ios_x_mark else R.drawable.ic_ios_chevron_right,
                         contentDescription = if (isPlaying) "Pause" else "Play",
                         size = GlassMediaControlsDefaults.PlayIconSize,
                         tint = playIconColor,
@@ -175,7 +176,7 @@ fun GlassScope.GlassMediaControls(
                 appearance = appearance,
                 onClick = onForward,
             ) {
-                MediaIcon(GlassIcons.Forward10, "Forward 10 seconds", GlassMediaControlsDefaults.SideIconSize, colors.sideContentColor)
+                MediaIcon(R.drawable.ic_ios_arrow_turn_right, "Forward 10 seconds", GlassMediaControlsDefaults.SideIconSize, colors.sideContentColor)
             }
         },
     ) { measurables, constraints ->

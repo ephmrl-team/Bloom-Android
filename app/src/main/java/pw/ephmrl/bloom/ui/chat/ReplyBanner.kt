@@ -61,7 +61,7 @@ internal fun ReplyBanner(target: MessageItem, onCancel: () -> Unit) {
             }
             IconButton(onClick = onCancel) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_close),
+                    painter = painterResource(R.drawable.ic_ios_x_mark),
                     contentDescription = stringResource(R.string.chat_reply_cancel),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

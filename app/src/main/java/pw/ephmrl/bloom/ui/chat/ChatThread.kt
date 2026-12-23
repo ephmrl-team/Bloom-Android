@@ -91,7 +91,7 @@ fun ChatThreadScreen(
                 navigationIcon = {
                     IconButton(onClick = onClose) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_arrow_back),
+                            painter = painterResource(R.drawable.ic_ios_chevron_left),
                             contentDescription = stringResource(R.string.chat_back),
                             modifier = Modifier.size(24.dp),
                         )

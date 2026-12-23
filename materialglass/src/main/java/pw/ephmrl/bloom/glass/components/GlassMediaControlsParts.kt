@@ -10,14 +10,15 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.annotation.DrawableRes
 import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import pw.ephmrl.bloom.glass.glass.GlassAppearance
@@ -80,10 +81,10 @@ internal fun GlassScope.MediaButton(
 
 @Composable
 internal fun MediaIcon(
-    icon: ImageVector,
+    @DrawableRes icon: Int,
     contentDescription: String,
     size: Dp,
     tint: Color,
 ) {
-    Icon(icon, contentDescription = contentDescription, modifier = Modifier.size(size), tint = tint)
+    Icon(painterResource(icon), contentDescription = contentDescription, modifier = Modifier.size(size), tint = tint)
 }

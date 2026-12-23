@@ -117,7 +117,7 @@ fun SettingsEncryptionKeysScreen(user: User) {
                 ) {
                     Icon(
                         painter = painterResource(
-                            if (copiedKey == emojiText) R.drawable.ic_check else R.drawable.ic_copy,
+                            if (copiedKey == emojiText) R.drawable.ic_ios_checkmark else R.drawable.ic_ios_doc_on_doc,
                         ),
                         contentDescription = null,
                         modifier = Modifier.size(20.dp),
@@ -176,7 +176,7 @@ fun SettingsEncryptionKeysScreen(user: User) {
                     IconButton(onClick = { copy(row.key) }) {
                         Icon(
                             painter = painterResource(
-                                if (copiedKey == row.key) R.drawable.ic_check else R.drawable.ic_copy,
+                                if (copiedKey == row.key) R.drawable.ic_ios_checkmark else R.drawable.ic_ios_doc_on_doc,
                             ),
                             contentDescription = stringResource(
                                 if (copiedKey == row.key) R.string.settings_copied else R.string.settings_copy,

@@ -39,7 +39,7 @@ fun ChatProfileScreen(
                 navigationIcon = {
                     FilledTonalIconButton(onClick = onBack) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_arrow_back),
+                            painter = painterResource(R.drawable.ic_ios_chevron_left),
                             contentDescription = stringResource(R.string.chat_back),
                         )
                     }

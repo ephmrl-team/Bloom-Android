@@ -104,7 +104,7 @@ fun SettingsRecoveryPhraseScreen() {
                     ) {
                         Icon(
                             painter = painterResource(
-                                if (revealed) R.drawable.ic_visibility_off else R.drawable.ic_visibility,
+                                if (revealed) R.drawable.ic_ios_shield else R.drawable.ic_ios_faceid,
                             ),
                             contentDescription = null,
                             modifier = Modifier.size(20.dp),

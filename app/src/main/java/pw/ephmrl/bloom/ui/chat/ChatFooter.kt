@@ -41,6 +41,11 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import pw.ephmrl.bloom.R
+import pw.ephmrl.bloom.glass.glass.GlassCorners
+import pw.ephmrl.bloom.glass.glass.sizedFor
+import pw.ephmrl.bloom.ui.components.BloomGlassScope
+import pw.ephmrl.bloom.ui.theme.BloomRadius
+import pw.ephmrl.bloom.ui.theme.BloomThemeTokens
 
 @Composable
 fun ChatFooter(
@@ -73,10 +78,8 @@ fun ChatFooter(
         onDispose { onTypingStop() }
     }
 
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.background,
-    ) {
+    val glass = BloomThemeTokens.glass
+    BloomGlassScope(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -84,12 +87,15 @@ fun ChatFooter(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.Bottom,
         ) {
-            Surface(
+            Box(
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 48.dp),
-                shape = RoundedCornerShape(24.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    .heightIn(min = 48.dp)
+                    .glass(
+                        corners = GlassCorners(BloomRadius.composer),
+                        tint = glass.containerTint(MaterialTheme.colorScheme.surfaceContainerHigh),
+                        appearance = glass.appearance.sizedFor(56.dp),
+                    ),
             ) {
                 Box(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
@@ -155,7 +161,7 @@ fun ChatFooter(
                     ),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_arrow_up),
+                        painter = painterResource(R.drawable.ic_ios_chevron_right),
                         contentDescription = stringResource(R.string.chat_send),
                         modifier = Modifier.size(22.dp),
                     )

@@ -6,6 +6,8 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import pw.ephmrl.bloom.glass.R
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -128,7 +130,7 @@ object GlassFabMenuDefaults {
      */
     val AddToCloseIcon: @Composable (progress: () -> Float) -> Unit = { progress ->
         Icon(
-            GlassIcons.Add,
+            painter = painterResource(R.drawable.ic_ios_plus),
             contentDescription = null,
             modifier = Modifier
                 .fillMaxSize()

@@ -54,13 +54,13 @@ fun SettingsScreen(
             SettingsGroup {
                 SettingsRow(
                     title = stringResource(R.string.settings_recovery_phrase),
-                    icon = R.drawable.ic_key,
+                    icon = R.drawable.ic_ios_key,
                     onClick = { onNavigate(SettingsRoute.RecoveryPhrase) },
                 )
                 SettingsDivider()
                 SettingsRow(
                     title = stringResource(R.string.settings_encryption_keys),
-                    icon = R.drawable.ic_shield,
+                    icon = R.drawable.ic_ios_shield,
                     onClick = { onNavigate(SettingsRoute.EncryptionKeys) },
                 )
             }
@@ -70,7 +70,7 @@ fun SettingsScreen(
             SettingsGroup {
                 SettingsRow(
                     title = stringResource(R.string.settings_appearance),
-                    icon = R.drawable.ic_palette,
+                    icon = R.drawable.ic_ios_circle_half,
                     value = stringResource(mode.titleRes),
                     onClick = { onNavigate(SettingsRoute.Appearance) },
                 )
@@ -81,14 +81,14 @@ fun SettingsScreen(
             SettingsGroup {
                 SettingsRow(
                     title = stringResource(R.string.settings_storage),
-                    icon = R.drawable.ic_storage,
+                    icon = R.drawable.ic_ios_cloud,
                     value = usage?.formattedTotal ?: formatBytes(0),
                     onClick = { onNavigate(SettingsRoute.Storage) },
                 )
                 SettingsDivider()
                 SettingsRow(
                     title = stringResource(R.string.settings_about),
-                    icon = R.drawable.ic_info,
+                    icon = R.drawable.ic_ios_globe,
                     onClick = { onNavigate(SettingsRoute.About) },
                 )
             }
@@ -104,7 +104,7 @@ fun SettingsScreen(
             onDismissRequest = { showLogoutDialog = false },
             icon = {
                 Icon(
-                    painter = painterResource(R.drawable.ic_logout),
+                    painter = painterResource(R.drawable.ic_ios_arrow_turn_right),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                 )

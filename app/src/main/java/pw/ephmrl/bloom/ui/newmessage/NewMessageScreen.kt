@@ -78,7 +78,7 @@ fun NewMessageScreen(
                 navigationIcon = {
                     IconButton(onClick = closeScreen) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_close),
+                            painter = painterResource(R.drawable.ic_ios_x_mark),
                             contentDescription = stringResource(R.string.new_message_close),
                             modifier = Modifier.size(20.dp),
                         )
@@ -110,7 +110,7 @@ fun NewMessageScreen(
             ) {
                 when {
                     state.normalizedQuery.isEmpty() -> NewMessageEmptyState(
-                        icon = R.drawable.ic_search,
+                        icon = R.drawable.ic_ios_magnifyingglass,
                         title = stringResource(R.string.new_message_find_people),
                         description = stringResource(
                             R.string.new_message_find_people_description,
@@ -118,7 +118,7 @@ fun NewMessageScreen(
                     )
 
                     state.loadFailed -> NewMessageEmptyState(
-                        icon = R.drawable.ic_wifi_off,
+                        icon = R.drawable.ic_ios_cellular_signal,
                         title = stringResource(R.string.new_message_load_failed),
                         description = stringResource(
                             R.string.new_message_load_failed_description,
@@ -133,7 +133,7 @@ fun NewMessageScreen(
                     state.isSearching -> NewMessageSkeleton()
 
                     state.users.isEmpty() -> NewMessageEmptyState(
-                        icon = R.drawable.ic_person,
+                        icon = R.drawable.ic_ios_person,
                         title = stringResource(R.string.new_message_no_people),
                         description = stringResource(
                             R.string.new_message_no_people_description,

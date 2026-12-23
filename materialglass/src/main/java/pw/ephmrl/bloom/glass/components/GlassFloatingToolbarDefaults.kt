@@ -121,7 +121,7 @@ object GlassFloatingToolbarDefaults {
     /** Fills the icon size the [GlassFabSize] gives it. */
     val FabIcon: @Composable () -> Unit = {
         Icon(
-            painter = painterResource(R.drawable.ic_add),
+            painter = painterResource(R.drawable.ic_ios_plus),
             contentDescription = "Add",
             modifier = Modifier.fillMaxSize(),
         )
