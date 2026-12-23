@@ -2,6 +2,8 @@ package pw.ephmrl.bloom.sdk
 
 import pw.ephmrl.bloom.sdk.model.ChatResponse
 import pw.ephmrl.bloom.sdk.model.DecryptedMessageWithReply
+import pw.ephmrl.bloom.sdk.model.LinkPreviewState
+import pw.ephmrl.bloom.sdk.model.MessageDeletedEvent
 import pw.ephmrl.bloom.sdk.model.MessageSeenEvent
 import pw.ephmrl.bloom.sdk.model.TypingUpdateEvent
 import pw.ephmrl.bloom.sdk.model.User
@@ -20,6 +22,14 @@ fun interface BloomMessagesListener {
 
 fun interface BloomMessagesSeenListener {
     fun onMessagesSeen(event: MessageSeenEvent)
+}
+
+fun interface BloomMessagesDeletedListener {
+    fun onMessagesDeleted(event: MessageDeletedEvent)
+}
+
+fun interface BloomLinkPreviewListener {
+    fun onLinkPreviewUpdated(state: LinkPreviewState)
 }
 
 fun interface BloomTypingListener {

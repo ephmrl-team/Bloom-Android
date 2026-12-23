@@ -10,6 +10,9 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeParseException
 
 internal object BloomJson {
+    /** Bounded decoding: BloomRoot payloads are untrusted and must stay small. */
+    const val MAX_PAYLOAD_BYTES = 16 * 1024 * 1024
+
     fun objectFrom(bytes: ByteArray?): JSONObject? {
         val text = textFrom(bytes) ?: return null
         return JSONObject(text)
@@ -58,6 +61,7 @@ internal object BloomJson {
 
     private fun textFrom(bytes: ByteArray?): String? {
         if (bytes == null) return null
+        require(bytes.size <= MAX_PAYLOAD_BYTES) { "payload too large" }
         val text = String(bytes, Charsets.UTF_8).trim()
         if (text.isEmpty() || text == "null") return null
         return text

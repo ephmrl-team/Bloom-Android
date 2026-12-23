@@ -5,7 +5,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
-import android.util.Log
+import pw.ephmrl.bloom.core.BloomLog
 import pw.ephmrl.bloom.sdk.BloomSdkException
 import java.io.File
 import java.security.KeyStore
@@ -45,7 +45,7 @@ object BloomStorage {
 
 
 
-            Log.w(TAG, "stored database key is unreadable, creating a new one")
+            BloomLog.w(TAG, "stored database key is unreadable, creating a new one")
             preferences.edit().remove(DATABASE_KEY).commit()
             runCatching {
                 KeyStore.getInstance(KEYSTORE).apply { load(null) }.deleteEntry(KEY_ALIAS)
