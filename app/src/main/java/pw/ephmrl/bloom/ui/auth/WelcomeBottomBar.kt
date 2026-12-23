@@ -39,7 +39,7 @@ internal fun WelcomeBottomBar(onAuthorize: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_ios_shield),
+                    painter = painterResource(R.drawable.ic_shield),
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -61,7 +61,7 @@ internal fun WelcomeBottomBar(onAuthorize: () -> Unit) {
                 shape = CircleShape,
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_ios_key),
+                    painter = painterResource(R.drawable.ic_key),
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
                 )

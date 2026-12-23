@@ -13,9 +13,9 @@ enum class AppearanceMode(
     @param:StringRes val titleRes: Int,
     @param:DrawableRes val iconRes: Int,
 ) {
-    System(R.string.settings_theme_system, R.drawable.ic_ios_circle_half),
-    Light(R.string.settings_theme_light, R.drawable.ic_ios_sun),
-    Dark(R.string.settings_theme_dark, R.drawable.ic_ios_moon),
+    System(R.string.settings_theme_system, R.drawable.ic_circle_half),
+    Light(R.string.settings_theme_light, R.drawable.ic_sun),
+    Dark(R.string.settings_theme_dark, R.drawable.ic_moon),
     ;
 
     val storageValue: String

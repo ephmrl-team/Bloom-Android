@@ -28,9 +28,9 @@ import pw.ephmrl.bloom.ui.theme.BloomThemeTokens
 private data class TabSpec(val index: Int, val icon: Int, val label: Int)
 
 private val Tabs = listOf(
-    TabSpec(TAB_SAVED, R.drawable.ic_ios_saved_flag, R.string.nav_saved),
-    TabSpec(TAB_CHATS, R.drawable.ic_ios_chat_bubbles, R.string.nav_chats),
-    TabSpec(TAB_SETTINGS, R.drawable.ic_ios_gear, R.string.nav_settings),
+    TabSpec(TAB_SAVED, R.drawable.ic_saved_flag, R.string.nav_saved),
+    TabSpec(TAB_CHATS, R.drawable.ic_chat_bubbles, R.string.nav_chats),
+    TabSpec(TAB_SETTINGS, R.drawable.ic_gear, R.string.nav_settings),
 )
 
 @Composable

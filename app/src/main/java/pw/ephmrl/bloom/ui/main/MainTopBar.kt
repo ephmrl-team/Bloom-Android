@@ -33,7 +33,7 @@ internal fun MainTopBar(
             navigationIcon = {
                 FilledTonalIconButton(onClick = onNewMessage) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_ios_magnifyingglass),
+                        painter = painterResource(R.drawable.ic_magnifyingglass),
                         contentDescription = stringResource(R.string.new_message_search_people),
                         modifier = Modifier.size(22.dp),
                     )
@@ -55,7 +55,7 @@ internal fun MainTopBar(
             navigationIcon = {
                 IconButton(onClick = onBack) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_ios_chevron_left),
+                        painter = painterResource(R.drawable.ic_chevron_left),
                         contentDescription = stringResource(R.string.settings_back),
                     )
                 }

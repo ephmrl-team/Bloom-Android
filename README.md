@@ -25,7 +25,7 @@ Phase 0 (foundations) is complete: all iOS strings and SVG icons are ported, `Bl
 - JDK 21, Gradle wrapper 9.6.0, AGP 9.5.3, Kotlin 2.3.21, Compose BOM 2026.12.00, Material3 1.5.0, compileSdk 37.1 / minSdk 33 / targetSdk 37
 - Go 1.26.5 + gomobile for rebuilding `app/libs/BloomRoot.aar`
 - Mock mode (Debug): `adb shell am start -n pw.ephmrl.bloom.android/pw.ephmrl.bloom.MainActivity --ez mock true --es mockScenario large` (`empty|error|large`)
-- Port scripts: `scripts/port_ios_strings.py`, `scripts/port_ios_icons.py`, `scripts/port_materialglass.py`
+- Port scripts: `scripts/port_ios_strings.py`, `scripts/port_materialglass.py`
 
 ## Commands
 

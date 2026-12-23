@@ -72,7 +72,7 @@ private fun ChatListEmpty(modifier: Modifier = Modifier) {
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_ios_chat_bubbles),
+                    painter = painterResource(R.drawable.ic_chat_bubbles),
                     contentDescription = null,
                     modifier = Modifier.size(44.dp),
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,

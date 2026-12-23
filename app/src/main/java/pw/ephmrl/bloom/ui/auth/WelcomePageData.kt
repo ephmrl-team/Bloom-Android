@@ -34,9 +34,9 @@ internal fun welcomePageSubtitle(page: Int): Int = when (page) {
 }
 
 internal fun welcomePageIcon(page: Int): Int = when (page) {
-    1 -> R.drawable.ic_ios_shield
-    2 -> R.drawable.ic_ios_chat_bubbles
-    else -> R.drawable.ic_ios_cloud
+    1 -> R.drawable.ic_shield
+    2 -> R.drawable.ic_chat_bubbles
+    else -> R.drawable.ic_cloud
 }
 
 private fun welcomePageTitle(page: Int): Int = when (page) {

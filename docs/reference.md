@@ -18,8 +18,7 @@ Everything behind `AGENTS.md`: toolchain, commands, performance budgets, design 
   from a sibling `../bloom-root` checkout (`-target=android/arm,android/arm64,android/amd64`, `-androidapi 33`,
   `-ldflags="-s -w"`). The script also patches `modernc.org/libc` for Android x86_64 seccomp (see `README.md`).
 - Ported resources: `values/strings_ios.xml` + `values-ru/strings_ios.xml` (all iOS catalog keys via
-  `scripts/port_ios_strings.py`), `res/drawable/ic_ios_*.xml` + `BloomIcons` map (all iOS SVG icons via
-  `scripts/port_ios_icons.py`), and `:materialglass` engine/components via `scripts/port_materialglass.py`.
+  `scripts/port_ios_strings.py`), `res/drawable/ic_*.xml` (all app icons), and `:materialglass` engine/components via `scripts/port_materialglass.py`.
 - Git Bash at `C:\Program Files\Git\bin\bash.exe` for the shell scripts; PowerShell wrappers in `Scripts/*.ps1`.
 
 ## Commands
@@ -65,7 +64,7 @@ CI (`.github/workflows/ci.yml`, Ubuntu runner): file size limits, security audit
   version before use), `MaterialTheme.motionScheme` (replaces deprecated `LocalMotionScheme`), `LocalMaterialTheme`,
   typography overloads with `defaultFontFamily`. Material components already use `MotionScheme` (since 1.4.0).
 - Icons: `androidx.compose.material.icons` is deprecated in latest M3; use custom vector drawables (`res/drawable/ic_*.xml`,
-  ported from the iOS asset catalog). Never add `material-icons-extended`.
+  custom vector drawables). Never add `material-icons-extended`.
 - MaterialGlass sits on top for floating glass surfaces only (see `glass.md`); everything else is stock expressive M3.
 
 ## Theme tokens (`ui/theme/`)

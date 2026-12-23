@@ -55,7 +55,7 @@ object GlassFloatingToolbarDefaults {
     /**
      * The selection pill's slide. The edge leading the way is on the stiffer
      * spring and the trailing edge catches up on the softer one, so the pill
-     * stretches toward where it's going and settles back, like iOS's.
+     * stretches toward where it's going and settles back, with an expressive spring.
      */
     val SelectionLeadingSpec: AnimationSpec<Float> = spring(dampingRatio = 0.7f, stiffness = 700f)
     val SelectionTrailingSpec: AnimationSpec<Float> = spring(dampingRatio = 0.8f, stiffness = 300f)
@@ -121,7 +121,7 @@ object GlassFloatingToolbarDefaults {
     /** Fills the icon size the [GlassFabSize] gives it. */
     val FabIcon: @Composable () -> Unit = {
         Icon(
-            painter = painterResource(R.drawable.ic_ios_plus),
+            painter = painterResource(R.drawable.ic_plus),
             contentDescription = "Add",
             modifier = Modifier.fillMaxSize(),
         )

@@ -33,7 +33,7 @@ import androidx.compose.runtime.setValue
  * One of the toolbar pill's buttons, for [GlassHorizontalFloatingToolbar]'s
  * content. The selected one sits on a solid pill (not glass) in
  * [selectedContainerColor], and the pill slides over to whichever item is
- * selected next, like iOS's tab bars. Icons are in [contentColor], turning
+ * selected next, like navigation bars. Icons are in [contentColor], turning
  * [selectedContentColor] as the pill covers them. Touching down and dragging
  * across the items selects each one the finger crosses into.
  *

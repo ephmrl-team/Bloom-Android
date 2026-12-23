@@ -80,7 +80,7 @@ internal fun ChatEmptyState(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_ios_chat_bubbles),
+                    painter = painterResource(R.drawable.ic_chat_bubbles),
                     contentDescription = null,
                     modifier = Modifier.size(40.dp),
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,

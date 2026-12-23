@@ -136,7 +136,7 @@ object GlassSplitButtonDefaults {
     /** M3's chevron: down, turning 180° to point up while checked. */
     val ChevronIcon: @Composable (progress: () -> Float) -> Unit = { progress ->
         Icon(
-            painter = painterResource(R.drawable.ic_ios_chevron_bottom),
+            painter = painterResource(R.drawable.ic_chevron_bottom),
             contentDescription = null,
             modifier = Modifier.graphicsLayer { rotationZ = 180f * progress() },
         )

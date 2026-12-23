@@ -33,7 +33,7 @@ Rules for agents working here вЂ” hard rules unless marked "prefer". Deeper 
 - No `println(`, `print(`, `System.out`, `Log.d`, `Log.v`; use `BloomLog` (`core/BloomLog.kt`) for warnings/errors and
   never log user data, message content, tokens, keys or the mnemonic. No `!!`, no silent `catch (_: Throwable) {}`,
   no `TODO()` outside parked stubs/tests.
-- Icons are custom `res/drawable/ic_*.xml` vector drawables ported from the iOS asset catalog; never draw or generate
+- Icons are custom `res/drawable/ic_*.xml` vector drawables; never draw or generate
   an icon, never add `material-icons-extended` (MaterialGlass imports must be migrated). Ask before adding a new icon.
   Icon-only buttons: 48Г—48 dp touch target, 24 dp icon (28 dp in primary toolbars), `contentDescription` set.
 - Colors, spacing, radii, typography, motion specs and glass appearance come from `BloomTheme` (`ui/theme/`) and

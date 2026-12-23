@@ -40,7 +40,7 @@ internal fun SavedTab(modifier: Modifier = Modifier) {
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_ios_saved_flag),
+                    painter = painterResource(R.drawable.ic_saved_flag),
                     contentDescription = null,
                     modifier = Modifier.size(44.dp),
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,

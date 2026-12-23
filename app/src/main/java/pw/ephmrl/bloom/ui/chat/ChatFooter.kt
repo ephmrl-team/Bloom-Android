@@ -161,7 +161,7 @@ fun ChatFooter(
                     ),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_ios_chevron_right),
+                        painter = painterResource(R.drawable.ic_chevron_right),
                         contentDescription = stringResource(R.string.chat_send),
                         modifier = Modifier.size(22.dp),
                     )

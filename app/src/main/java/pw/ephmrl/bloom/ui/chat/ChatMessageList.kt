@@ -139,7 +139,7 @@ fun ChatMessageList(
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_ios_chevron_right),
+                    painter = painterResource(R.drawable.ic_chevron_right),
                     contentDescription = stringResource(R.string.chat_scroll_to_bottom),
                     modifier = Modifier
                         .size(22.dp)

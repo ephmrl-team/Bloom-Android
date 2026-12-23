@@ -53,7 +53,7 @@ internal fun TypingIndicator() {
 internal fun ReceiptIcon(receipt: ChatReceipt) {
     Icon(
         painter = painterResource(
-            if (receipt == ChatReceipt.Read) R.drawable.ic_ios_checkmark else R.drawable.ic_ios_checkmark,
+            if (receipt == ChatReceipt.Read) R.drawable.ic_checkmark else R.drawable.ic_checkmark,
         ),
         contentDescription = stringResource(
             if (receipt == ChatReceipt.Read) R.string.chats_read else R.string.chats_sent,

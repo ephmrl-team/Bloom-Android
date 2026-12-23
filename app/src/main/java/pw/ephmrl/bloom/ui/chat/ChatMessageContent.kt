@@ -110,14 +110,14 @@ internal fun StatusIcon(status: MessageStatus) {
         )
 
         MessageStatus.Sent -> Icon(
-            painter = painterResource(R.drawable.ic_ios_checkmark),
+            painter = painterResource(R.drawable.ic_checkmark),
             contentDescription = stringResource(R.string.chats_sent),
             modifier = Modifier.size(14.dp),
             tint = tint,
         )
 
         MessageStatus.Read -> Icon(
-            painter = painterResource(R.drawable.ic_ios_checkmark),
+            painter = painterResource(R.drawable.ic_checkmark),
             contentDescription = stringResource(R.string.chats_read),
             modifier = Modifier.size(16.dp),
             tint = tint,
@@ -168,7 +168,7 @@ internal fun ThreadBadge(count: Int, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_ios_chat_bubbles),
+            painter = painterResource(R.drawable.ic_chat_bubbles),
             contentDescription = null,
             modifier = Modifier.size(14.dp),
             tint = MaterialTheme.colorScheme.primary,
@@ -183,7 +183,7 @@ internal fun ThreadBadge(count: Int, onClick: () -> Unit) {
             color = MaterialTheme.colorScheme.primary,
         )
         Icon(
-            painter = painterResource(R.drawable.ic_ios_chevron_right),
+            painter = painterResource(R.drawable.ic_chevron_right),
             contentDescription = null,
             modifier = Modifier.size(14.dp),
             tint = MaterialTheme.colorScheme.primary,

@@ -103,7 +103,7 @@ fun SettingsStorageScreen() {
                 )
             } else {
                 Icon(
-                    painter = painterResource(R.drawable.ic_ios_trash),
+                    painter = painterResource(R.drawable.ic_trash),
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
                 )

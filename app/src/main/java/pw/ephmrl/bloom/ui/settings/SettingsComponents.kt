@@ -99,7 +99,7 @@ fun SettingsRow(
         if (onClick != null) {
             Spacer(Modifier.width(4.dp))
             Icon(
-                painter = painterResource(R.drawable.ic_ios_chevron_right),
+                painter = painterResource(R.drawable.ic_chevron_right),
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -180,7 +180,7 @@ fun SettingsProfileCard(user: User, onClick: () -> Unit) {
                 )
             }
             Icon(
-                painter = painterResource(R.drawable.ic_ios_chevron_right),
+                painter = painterResource(R.drawable.ic_chevron_right),
                 contentDescription = null,
                 modifier = Modifier.size(22.dp),
                 tint = Color.White.copy(alpha = 0.5f),
@@ -203,7 +203,7 @@ fun SettingsLogoutRow(onClick: () -> Unit) {
         ),
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_ios_arrow_turn_right),
+            painter = painterResource(R.drawable.ic_arrow_turn_right),
             contentDescription = null,
             modifier = Modifier.size(20.dp),
         )

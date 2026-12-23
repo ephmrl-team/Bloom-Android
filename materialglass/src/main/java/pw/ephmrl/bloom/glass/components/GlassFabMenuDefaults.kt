@@ -130,7 +130,7 @@ object GlassFabMenuDefaults {
      */
     val AddToCloseIcon: @Composable (progress: () -> Float) -> Unit = { progress ->
         Icon(
-            painter = painterResource(R.drawable.ic_ios_plus),
+            painter = painterResource(R.drawable.ic_plus),
             contentDescription = null,
             modifier = Modifier
                 .fillMaxSize()

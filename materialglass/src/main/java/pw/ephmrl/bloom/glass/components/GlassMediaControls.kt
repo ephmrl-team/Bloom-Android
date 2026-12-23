@@ -134,7 +134,7 @@ fun GlassScope.GlassMediaControls(
                 appearance = appearance,
                 onClick = onReplay,
             ) {
-                MediaIcon(R.drawable.ic_ios_arrow_turn_left, "Replay 10 seconds", GlassMediaControlsDefaults.SideIconSize, colors.sideContentColor)
+                MediaIcon(R.drawable.ic_arrow_turn_left, "Replay 10 seconds", GlassMediaControlsDefaults.SideIconSize, colors.sideContentColor)
             }
             MediaButton(
                 press = playPress,
@@ -154,7 +154,7 @@ fun GlassScope.GlassMediaControls(
             ) {
                 Crossfade(playing, animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()) { isPlaying ->
                     MediaIcon(
-                        icon = if (isPlaying) R.drawable.ic_ios_x_mark else R.drawable.ic_ios_chevron_right,
+                        icon = if (isPlaying) R.drawable.ic_x_mark else R.drawable.ic_chevron_right,
                         contentDescription = if (isPlaying) "Pause" else "Play",
                         size = GlassMediaControlsDefaults.PlayIconSize,
                         tint = playIconColor,
@@ -176,7 +176,7 @@ fun GlassScope.GlassMediaControls(
                 appearance = appearance,
                 onClick = onForward,
             ) {
-                MediaIcon(R.drawable.ic_ios_arrow_turn_right, "Forward 10 seconds", GlassMediaControlsDefaults.SideIconSize, colors.sideContentColor)
+                MediaIcon(R.drawable.ic_arrow_turn_right, "Forward 10 seconds", GlassMediaControlsDefaults.SideIconSize, colors.sideContentColor)
             }
         },
     ) { measurables, constraints ->

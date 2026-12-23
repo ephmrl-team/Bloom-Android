@@ -42,7 +42,7 @@ internal fun NewMessageSearchField(
         },
         leadingIcon = {
             Icon(
-                painter = painterResource(R.drawable.ic_ios_magnifyingglass),
+                painter = painterResource(R.drawable.ic_magnifyingglass),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -51,7 +51,7 @@ internal fun NewMessageSearchField(
             {
                 IconButton(onClick = onClear) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_ios_x_mark),
+                        painter = painterResource(R.drawable.ic_x_mark),
                         contentDescription = stringResource(R.string.new_message_clear_search),
                         modifier = Modifier.size(18.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
