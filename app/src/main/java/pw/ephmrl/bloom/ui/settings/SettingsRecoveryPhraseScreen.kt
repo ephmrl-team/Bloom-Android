@@ -8,10 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
@@ -30,7 +28,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -55,7 +52,7 @@ fun SettingsRecoveryPhraseScreen() {
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 24.dp),
+            .padding(horizontal = 16.dp, vertical = 16.dp),
     ) {
         if (words.isEmpty()) {
             Text(
@@ -67,10 +64,11 @@ fun SettingsRecoveryPhraseScreen() {
             )
         } else {
             Surface(
-                shape = RoundedCornerShape(28.dp),
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large,
                 color = MaterialTheme.colorScheme.surfaceContainerLow,
             ) {
-                Column(modifier = Modifier.padding(20.dp)) {
+                Column(modifier = Modifier.padding(16.dp)) {
                     words.chunked(2).forEachIndexed { rowIndex, row ->
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             row.forEachIndexed { columnIndex, word ->
@@ -81,52 +79,38 @@ fun SettingsRecoveryPhraseScreen() {
                                     modifier = Modifier.weight(1f),
                                 )
                             }
-                            if (row.size == 1) {
-                                Spacer(Modifier.weight(1f))
-                            }
+                            if (row.size == 1) Spacer(Modifier.weight(1f))
                         }
                         if (rowIndex < words.chunked(2).lastIndex) {
                             Spacer(Modifier.height(12.dp))
                         }
                     }
-
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 16.dp),
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
-                    )
-
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
                     FilledTonalButton(
                         onClick = { revealed = !revealed },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(52.dp),
-                        shape = RoundedCornerShape(18.dp),
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
                         Icon(
                             painter = painterResource(
                                 if (revealed) R.drawable.ic_shield else R.drawable.ic_faceid,
                             ),
                             contentDescription = null,
-                            modifier = Modifier.size(20.dp),
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
                             text = stringResource(
                                 if (revealed) R.string.settings_hide_phrase else R.string.settings_show_phrase,
                             ),
-                            style = MaterialTheme.typography.titleMedium,
                         )
                     }
                 }
             }
-
             Spacer(Modifier.height(12.dp))
-
             Text(
                 text = stringResource(R.string.settings_recovery_caption),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 4.dp),
+                modifier = Modifier.padding(horizontal = 8.dp),
             )
         }
     }
@@ -141,11 +125,11 @@ private fun WordCell(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -158,8 +142,6 @@ private fun WordCell(
             Text(
                 text = if (revealed) word else "••••••",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

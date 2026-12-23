@@ -32,9 +32,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.ui.components.rememberReducedMotion
 
@@ -99,10 +97,7 @@ fun ChatHeader(
         )
         Text(
             text = stringResource(stateTitle(state)),
-            style = MaterialTheme.typography.titleMedium.copy(
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-            ),
+            style = MaterialTheme.typography.labelLarge,
             color = tint,
             maxLines = 1,
         )
@@ -164,8 +159,8 @@ fun rememberIsOnline(): Boolean {
 private fun stateTint(state: ChatHeaderState): Color = when (state) {
     ChatHeaderState.Online -> MaterialTheme.colorScheme.primary
     ChatHeaderState.Connecting -> MaterialTheme.colorScheme.onSurfaceVariant
-    ChatHeaderState.Offline -> Color(0xFFFF531B)
-    ChatHeaderState.Error -> Color(0xFFEE362B)
+    ChatHeaderState.Offline -> MaterialTheme.colorScheme.tertiary
+    ChatHeaderState.Error -> MaterialTheme.colorScheme.error
 }
 
 @StringRes

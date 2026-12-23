@@ -31,6 +31,7 @@
 
     <string name="nav_saved">Избранное</string>
     <string name="nav_chats">Чаты</string>
+    <string name="chats_search">Поиск чатов</string>
     <string name="nav_settings">Настройки</string>
     <string name="saved_empty_title">Пока ничего не сохранено</string>
     <string name="saved_empty_description">Сообщения, которые вы сохраните, появятся здесь.</string>

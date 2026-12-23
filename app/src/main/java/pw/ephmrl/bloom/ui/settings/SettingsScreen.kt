@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,6 +32,7 @@ fun SettingsScreen(
     onNavigate: (SettingsRoute) -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(),
 ) {
     val context = LocalContext.current
     var usage by remember { mutableStateOf<StorageUsage?>(null) }
@@ -43,8 +45,13 @@ fun SettingsScreen(
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
+        contentPadding = PaddingValues(
+            start = 16.dp,
+            end = 16.dp,
+            top = contentPadding.calculateTopPadding() + 8.dp,
+            bottom = contentPadding.calculateBottomPadding() + 88.dp,
+        ),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item {
             SettingsProfileCard(user = user, onClick = { onNavigate(SettingsRoute.Profile) })
@@ -117,11 +124,11 @@ fun SettingsScreen(
                         showLogoutDialog = false
                         onLogout()
                     },
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = MaterialTheme.colorScheme.error,
+                    ),
                 ) {
-                    Text(
-                        text = stringResource(R.string.settings_logout),
-                        color = MaterialTheme.colorScheme.error,
-                    )
+                    Text(text = stringResource(R.string.settings_logout))
                 }
             },
             dismissButton = {

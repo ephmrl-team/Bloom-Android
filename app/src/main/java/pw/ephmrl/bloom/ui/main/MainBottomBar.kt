@@ -1,29 +1,25 @@
 package pw.ephmrl.bloom.ui.main
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import pw.ephmrl.bloom.R
-import pw.ephmrl.bloom.glass.glass.GlassCorners
+import pw.ephmrl.bloom.glass.components.GlassFabSize
+import pw.ephmrl.bloom.glass.components.GlassFloatingToolbarDefaults
+import pw.ephmrl.bloom.glass.components.GlassHorizontalFloatingToolbar
+import pw.ephmrl.bloom.glass.components.GlassToolbarItem
 import pw.ephmrl.bloom.glass.glass.GlassScope
-import pw.ephmrl.bloom.glass.glass.sizedFor
-import pw.ephmrl.bloom.ui.components.BloomGlassScope
-import pw.ephmrl.bloom.ui.theme.BloomRadius
-import pw.ephmrl.bloom.ui.theme.BloomSpacing
-import pw.ephmrl.bloom.ui.theme.BloomThemeTokens
 
 private data class TabSpec(val index: Int, val icon: Int, val label: Int)
 
@@ -34,69 +30,57 @@ private val Tabs = listOf(
 )
 
 @Composable
-internal fun MainBottomBar(
+internal fun GlassScope.MainBottomBar(
     selectedTab: Int,
+    showFab: Boolean,
+    onFabClick: () -> Unit,
     onSelectTab: (Int) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    val glass = BloomThemeTokens.glass
-    BloomGlassScope(
-        modifier = Modifier
+    val scheme = MaterialTheme.colorScheme
+    val dark = scheme.surface.luminance() < 0.5f
+    val barContainer = if (dark) scheme.surfaceContainerHighest else scheme.inverseSurface
+    val barContent = if (dark) scheme.onSurface else scheme.inverseOnSurface
+    val colors = GlassFloatingToolbarDefaults.colors(
+        toolbarContainerColor = barContainer,
+        toolbarContentColor = barContent,
+        fabContainerColor = scheme.primaryContainer,
+        fabContentColor = scheme.onPrimaryContainer,
+    )
+    Box(
+        modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = BloomSpacing.lg, vertical = BloomSpacing.sm),
+            .navigationBarsPadding()
+            .padding(horizontal = 8.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center,
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(BloomSpacing.sm),
+        GlassHorizontalFloatingToolbar(
+            showFab = showFab,
+            onFabClick = onFabClick,
+            colors = colors,
+            fabSize = GlassFabSize.Compact,
+            fabIcon = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_plus),
+                    contentDescription = stringResource(R.string.new_message_search_people),
+                    modifier = Modifier.fillMaxSize(),
+                )
+            },
         ) {
             Tabs.forEach { tab ->
-                GlassTab(
-                    modifier = Modifier.weight(1f),
-                    tab = tab,
+                GlassToolbarItem(
                     selected = selectedTab == tab.index,
-                    tint = glass.containerTint(
-                        if (selectedTab == tab.index) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.surfaceContainer,
-                    ),
                     onClick = { onSelectTab(tab.index) },
-                )
+                    selectedContainerColor = scheme.primaryContainer,
+                    selectedContentColor = scheme.onPrimaryContainer,
+                    contentColor = barContent,
+                ) {
+                    Icon(
+                        painter = painterResource(tab.icon),
+                        contentDescription = stringResource(tab.label),
+                    )
+                }
             }
         }
-    }
-}
-
-@Composable
-private fun GlassScope.GlassTab(
-    modifier: Modifier,
-    tab: TabSpec,
-    selected: Boolean,
-    tint: androidx.compose.ui.graphics.Color,
-    onClick: () -> Unit,
-) {
-    val glass = BloomThemeTokens.glass
-    val contentColor = if (selected) MaterialTheme.colorScheme.onPrimary
-    else MaterialTheme.colorScheme.onSurfaceVariant
-    Column(
-        modifier = modifier
-            .glass(
-                corners = GlassCorners(BloomRadius.xl),
-                tint = tint,
-                appearance = glass.appearance.sizedFor(56.dp),
-            )
-            .clickable(onClick = onClick)
-            .padding(vertical = BloomSpacing.sm),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(BloomSpacing.xxs),
-    ) {
-        Icon(
-            painter = painterResource(tab.icon),
-            contentDescription = null,
-            tint = contentColor,
-            modifier = Modifier.size(24.dp),
-        )
-        Text(
-            text = stringResource(tab.label),
-            style = MaterialTheme.typography.labelSmall,
-            color = contentColor,
-        )
     }
 }

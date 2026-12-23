@@ -1,19 +1,9 @@
 package pw.ephmrl.bloom.ui.chat
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -31,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import kotlinx.coroutines.NonCancellable
@@ -42,9 +31,9 @@ import pw.ephmrl.bloom.BloomSdk
 import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.sdk.model.ChatResponse
 import pw.ephmrl.bloom.ui.chatlist.ChatsState
+import pw.ephmrl.bloom.ui.components.BloomGlassScope
 import pw.ephmrl.bloom.ui.profile.ChatProfileScreen
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChatScreen(
     chat: ChatResponse,
@@ -58,12 +47,7 @@ fun ChatScreen(
 ) {
     val client = BloomSdk.client
     if (client == null) {
-        Box(
-            modifier = modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background),
-            contentAlignment = Alignment.Center,
-        ) {
+        Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(
                 text = stringResource(R.string.auth_sdk_unavailable),
                 style = MaterialTheme.typography.bodyLarge,
@@ -85,9 +69,7 @@ fun ChatScreen(
             backend = client,
             currentUserId = currentUserId,
             pendingRecipient = if (chat.id < 0) chat.recipient else null,
-            onChatCreated = { oldId, created ->
-                chatsState.promotePendingChat(oldId, created)
-            },
+            onChatCreated = { oldId, created -> chatsState.promotePendingChat(oldId, created) },
             onMessageSent = { _, message -> chatsState.applyMessage(message) },
         )
     }
@@ -129,9 +111,7 @@ fun ChatScreen(
         try {
             awaitCancellation()
         } finally {
-            withContext(NonCancellable) {
-                runCatching { client.closeChat(activeChatId) }
-            }
+            withContext(NonCancellable) { runCatching { client.closeChat(activeChatId) } }
         }
     }
 
@@ -149,20 +129,14 @@ fun ChatScreen(
             when (event) {
                 Lifecycle.Event.ON_RESUME -> {
                     val activeChatId = state.chatId
-                    if (activeChatId > 0) {
-                        scope.launch { runCatching { client.openChat(activeChatId) } }
-                    }
+                    if (activeChatId > 0) scope.launch { runCatching { client.openChat(activeChatId) } }
                     state.sync()
                     state.retryUnsentMessages()
                 }
-
                 Lifecycle.Event.ON_PAUSE -> {
                     val activeChatId = state.chatId
-                    if (activeChatId > 0) {
-                        scope.launch { runCatching { client.closeChat(activeChatId) } }
-                    }
+                    if (activeChatId > 0) scope.launch { runCatching { client.closeChat(activeChatId) } }
                 }
-
                 else -> Unit
             }
         }
@@ -170,22 +144,13 @@ fun ChatScreen(
         onDispose { activity.lifecycle.removeObserver(observer) }
     }
 
-    BackHandler(enabled = showProfile) {
-        showProfile = false
-    }
+    BackHandler(enabled = showProfile) { showProfile = false }
 
     val threadRoot = state.threadRootId
     if (threadRoot != null) {
-        ChatThreadScreen(
-            state = state,
-            rootId = threadRoot,
-            title = name,
-            onClose = state::closeThread,
-            modifier = modifier,
-        )
+        ChatThreadScreen(state = state, rootId = threadRoot, title = name, onClose = state::closeThread, modifier = modifier)
         return
     }
-
     if (showProfile) {
         val recipient = chat.recipient
         if (recipient != null) {
@@ -201,43 +166,42 @@ fun ChatScreen(
         }
     }
 
-    Scaffold(
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.background,
-        contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = {
-            ChatTopBar(
-                chat = chat,
-                name = name,
-                avatarId = avatarId,
-                isTyping = isTyping,
-                peerIsTyping = state.peerIsTyping,
-                onBack = onBack,
-                onOpenProfile = { showProfile = true },
-            )
-        },
-        bottomBar = {
-            ChatBottomBar(
+    BloomGlassScope(modifier = modifier.fillMaxSize()) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = MaterialTheme.colorScheme.background,
+            topBar = {
+                ChatTopBar(
+                    chat = chat,
+                    name = name,
+                    avatarId = avatarId,
+                    isTyping = isTyping,
+                    peerIsTyping = state.peerIsTyping,
+                    onBack = onBack,
+                    onOpenProfile = { showProfile = true },
+                )
+            },
+            bottomBar = {
+                ChatBottomBar(
+                    state = state,
+                    focusRequester = focusRequester,
+                    onSend = { text ->
+                        state.send(text)
+                        scope.launch { mainListState.animateScrollToItem(0) }
+                    },
+                )
+            },
+        ) { innerPadding ->
+            ChatMessageList(
                 state = state,
-                focusRequester = focusRequester,
-                onSend = { text ->
-                    state.send(text)
-                    scope.launch { mainListState.animateScrollToItem(0) }
-                },
+                rows = state.rows,
+                listState = mainListState,
+                onOpenThread = state::openThread,
+                onReply = state::beginReply,
+                onRetry = state::load,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = innerPadding,
             )
-        },
-    ) { padding ->
-        ChatMessageList(
-            state = state,
-            rows = state.rows,
-            listState = mainListState,
-            onOpenThread = state::openThread,
-            onReply = state::beginReply,
-            onRetry = state::load,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-        )
+        }
     }
 }
-

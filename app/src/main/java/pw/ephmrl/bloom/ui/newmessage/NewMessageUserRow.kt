@@ -10,9 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.sdk.model.User
 import pw.ephmrl.bloom.ui.components.BloomAvatar
@@ -34,8 +32,6 @@ internal fun NewMessageUserRow(
             Text(
                 text = name,
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
             )
         },
@@ -43,7 +39,6 @@ internal fun NewMessageUserRow(
             Text(
                 text = stringResource(R.string.new_message_username, user.username),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
             )
         },
@@ -52,11 +47,8 @@ internal fun NewMessageUserRow(
                 id = user.id,
                 name = name,
                 size = 48.dp,
-                fontSize = 18.sp,
             )
         },
-        colors = ListItemDefaults.colors(
-            containerColor = Color.Transparent,
-        ),
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
     )
 }

@@ -10,11 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.sdk.model.User
 import pw.ephmrl.bloom.ui.components.BloomAvatar
@@ -42,7 +40,6 @@ internal fun ChatProfileHeader(
             id = user.id,
             name = name,
             size = 128.dp,
-            fontSize = 46.sp,
         )
 
         Spacer(Modifier.height(20.dp))
@@ -50,7 +47,6 @@ internal fun ChatProfileHeader(
         Text(
             text = name,
             style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center,
             maxLines = 2,

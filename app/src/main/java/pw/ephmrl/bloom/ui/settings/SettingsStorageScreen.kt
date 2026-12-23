@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -48,23 +47,19 @@ fun SettingsStorageScreen() {
         usage = withContext(Dispatchers.IO) { readStorageUsage(context) }
     }
 
-    LaunchedEffect(Unit) {
-        reload()
-    }
+    LaunchedEffect(Unit) { reload() }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 24.dp),
+            .padding(horizontal = 16.dp, vertical = 16.dp),
     ) {
         StorageBar(
             documents = usage?.documents ?: 0,
             temporary = usage?.temporary ?: 0,
         )
-
-        Spacer(Modifier.height(20.dp))
-
+        Spacer(Modifier.height(16.dp))
         SettingsGroup {
             StorageValueRow(
                 title = stringResource(R.string.settings_documents),
@@ -81,38 +76,25 @@ fun SettingsStorageScreen() {
                 value = usage?.formattedTotal ?: formatBytes(0),
             )
         }
-
-        Spacer(Modifier.height(20.dp))
-
+        Spacer(Modifier.height(16.dp))
         OutlinedButton(
             onClick = { showClearDialog = true },
             enabled = (usage?.temporary ?: 0) > 0 && !clearing,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp),
-            shape = RoundedCornerShape(18.dp),
+            modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.outlinedButtonColors(
                 contentColor = MaterialTheme.colorScheme.error,
             ),
         ) {
             if (clearing) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(18.dp),
-                    strokeWidth = 2.dp,
-                    color = MaterialTheme.colorScheme.error,
-                )
+                CircularProgressIndicator(modifier = Modifier.size(18.dp))
             } else {
                 Icon(
                     painter = painterResource(R.drawable.ic_trash),
                     contentDescription = null,
-                    modifier = Modifier.size(20.dp),
                 )
             }
             Spacer(Modifier.width(8.dp))
-            Text(
-                text = stringResource(R.string.settings_clear_temporary),
-                style = MaterialTheme.typography.titleMedium,
-            )
+            Text(text = stringResource(R.string.settings_clear_temporary))
         }
     }
 
@@ -132,11 +114,11 @@ fun SettingsStorageScreen() {
                             clearing = false
                         }
                     },
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = MaterialTheme.colorScheme.error,
+                    ),
                 ) {
-                    Text(
-                        text = stringResource(R.string.settings_clear),
-                        color = MaterialTheme.colorScheme.error,
-                    )
+                    Text(text = stringResource(R.string.settings_clear))
                 }
             },
             dismissButton = {

@@ -31,6 +31,7 @@
 
     <string name="nav_saved">Saved</string>
     <string name="nav_chats">Chats</string>
+    <string name="chats_search">Search chats</string>
     <string name="nav_settings">Settings</string>
     <string name="saved_empty_title">No saved messages</string>
     <string name="saved_empty_description">Messages you keep for later will show up here.</string>

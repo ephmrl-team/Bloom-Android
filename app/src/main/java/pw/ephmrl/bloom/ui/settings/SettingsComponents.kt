@@ -1,57 +1,40 @@
 package pw.ephmrl.bloom.ui.settings
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.sdk.model.User
-import pw.ephmrl.bloom.ui.components.avatarBrush
-import pw.ephmrl.bloom.ui.components.initials
+import pw.ephmrl.bloom.ui.components.BloomAvatar
 
 @Composable
 fun SettingsGroup(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Surface(
+    Column(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-    ) {
-        Column(content = content)
-    }
+        content = content,
+    )
 }
 
 @Composable
@@ -61,131 +44,109 @@ fun SettingsRow(
     value: String? = null,
     onClick: (() -> Unit)? = null,
 ) {
-    val modifier = if (onClick == null) {
-        Modifier
-    } else {
-        Modifier.clickable(onClick = onClick)
-    }
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            painter = painterResource(icon),
-            contentDescription = null,
-            modifier = Modifier.size(24.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.width(16.dp))
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f),
-        )
-        if (value != null) {
-            Spacer(Modifier.width(12.dp))
+    ListItem(
+        modifier = if (onClick == null) Modifier else Modifier.clickable(onClick = onClick),
+        headlineContent = {
             Text(
-                text = value,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
             )
-        }
-        if (onClick != null) {
-            Spacer(Modifier.width(4.dp))
+        },
+        supportingContent = if (value == null) {
+            null
+        } else {
+            {
+                Text(
+                    text = value,
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        },
+        leadingContent = {
             Icon(
-                painter = painterResource(R.drawable.ic_chevron_right),
+                painter = painterResource(icon),
                 contentDescription = null,
-                modifier = Modifier.size(20.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        }
-    }
-}
-
-@Composable
-fun SettingsDivider() {
-    HorizontalDivider(
-        modifier = Modifier.padding(start = 56.dp),
-        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+        },
+        trailingContent = if (onClick == null) {
+            null
+        } else {
+            {
+                Icon(
+                    painter = painterResource(R.drawable.ic_chevron_right),
+                    contentDescription = null,
+                )
+            }
+        },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
     )
 }
 
 @Composable
+fun SettingsDivider() {
+    HorizontalDivider()
+}
+
+@Composable
 fun SettingsProfileCard(user: User, onClick: () -> Unit) {
-    val name = user.displayName?.takeIf { it.isNotBlank() }
-        ?: user.username.ifBlank { "Bloom" }
-    val shape = RoundedCornerShape(28.dp)
-
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(16f / 9f)
-            .clip(shape)
-            .background(avatarBrush(user.id))
-            .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f), shape)
-            .clickable(onClick = onClick),
+    val name = user.displayName?.takeIf { it.isNotBlank() } ?: user.username.ifBlank { "Bloom" }
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
     ) {
-        Text(
-            text = initials(name),
-            modifier = Modifier.align(Alignment.Center),
-            color = Color.White.copy(alpha = 0.9f),
-            fontSize = 96.sp,
-            fontWeight = FontWeight.Bold,
-        )
-
-        Row(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .fillMaxWidth()
-                .padding(top = 16.dp, start = 16.dp, bottom = 16.dp, end = 20.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .background(avatarBrush(user.id)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = initials(name),
-                    color = Color.White,
-                    fontSize = 21.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-            Spacer(Modifier.width(16.dp))
-            Column(modifier = Modifier.weight(1f)) {
+        ListItem(
+            headlineContent = {
                 Text(
                     text = name,
-                    color = Color.White,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = MaterialTheme.typography.titleLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(
-                    text = "@${user.username}",
-                    color = Color.White.copy(alpha = 0.7f),
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Medium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+            },
+            supportingContent = {
+                Column {
+                    Text(
+                        text = "@${user.username}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (!user.description.isNullOrBlank()) {
+                        Text(
+                            text = user.description.orEmpty(),
+                            style = MaterialTheme.typography.bodyMedium,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            },
+            leadingContent = {
+                BloomAvatar(
+                    id = user.id,
+                    name = name,
+                    size = 56.dp,
                 )
-            }
-            Icon(
-                painter = painterResource(R.drawable.ic_chevron_right),
-                contentDescription = null,
-                modifier = Modifier.size(22.dp),
-                tint = Color.White.copy(alpha = 0.5f),
-            )
-        }
+            },
+            trailingContent = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_chevron_right),
+                    contentDescription = null,
+                )
+            },
+            colors = ListItemDefaults.colors(
+                containerColor = Color.Transparent,
+                headlineColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                supportingColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                leadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                trailingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            ),
+        )
     }
 }
 
@@ -193,11 +154,7 @@ fun SettingsProfileCard(user: User, onClick: () -> Unit) {
 fun SettingsLogoutRow(onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 52.dp),
-        shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
+        modifier = Modifier.fillMaxWidth(),
         colors = ButtonDefaults.outlinedButtonColors(
             contentColor = MaterialTheme.colorScheme.error,
         ),
@@ -205,12 +162,8 @@ fun SettingsLogoutRow(onClick: () -> Unit) {
         Icon(
             painter = painterResource(R.drawable.ic_arrow_turn_right),
             contentDescription = null,
-            modifier = Modifier.size(20.dp),
         )
         Spacer(Modifier.width(8.dp))
-        Text(
-            text = stringResource(R.string.settings_logout),
-            style = MaterialTheme.typography.titleMedium,
-        )
+        Text(text = stringResource(R.string.settings_logout))
     }
 }

@@ -23,7 +23,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -42,13 +41,14 @@ fun ChatMessageList(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
     isThread: Boolean = false,
+    contentPadding: PaddingValues = PaddingValues(),
 ) {
     if (rows.isEmpty()) {
         when {
-            isThread -> ThreadEmptyState(modifier = modifier)
-            !state.hasLoadedOnce -> ChatSkeleton(modifier = modifier)
-            state.loadFailed -> ChatEmptyState(onRetry = onRetry, modifier = modifier)
-            else -> ChatEmptyState(modifier = modifier)
+            isThread -> ThreadEmptyState(modifier = modifier.padding(contentPadding))
+            !state.hasLoadedOnce -> ChatSkeleton(modifier = modifier.padding(contentPadding))
+            state.loadFailed -> ChatEmptyState(onRetry = onRetry, modifier = modifier.padding(contentPadding))
+            else -> ChatEmptyState(modifier = modifier.padding(contentPadding))
         }
         return
     }
@@ -90,13 +90,15 @@ fun ChatMessageList(
             }
     }
 
+    val top = contentPadding.calculateTopPadding() + 8.dp
+    val bottom = contentPadding.calculateBottomPadding() + 16.dp
     Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
             reverseLayout = true,
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = bottom),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             items(displayRows, key = { it.key }) { row ->
                 when (row) {
@@ -120,10 +122,7 @@ fun ChatMessageList(
                             .padding(12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            strokeWidth = 2.dp,
-                        )
+                        CircularProgressIndicator(modifier = Modifier.size(20.dp))
                     }
                 }
             }
@@ -134,16 +133,11 @@ fun ChatMessageList(
                 onClick = { scope.launch { listState.animateScrollToItem(0) } },
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(16.dp),
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    .padding(end = 16.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_chevron_right),
+                    painter = painterResource(R.drawable.ic_chevron_bottom),
                     contentDescription = stringResource(R.string.chat_scroll_to_bottom),
-                    modifier = Modifier
-                        .size(22.dp)
-                        .rotate(180f),
                 )
             }
         }

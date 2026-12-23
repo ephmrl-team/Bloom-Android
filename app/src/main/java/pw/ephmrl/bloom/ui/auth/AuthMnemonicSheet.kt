@@ -1,7 +1,5 @@
 package pw.ephmrl.bloom.ui.auth
 
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -15,18 +13,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -36,20 +28,15 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import pw.ephmrl.bloom.R
 
 internal const val WORD_COUNT = 12
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AuthMnemonicSheet(
@@ -73,7 +60,6 @@ fun AuthMnemonicSheet(
     ModalBottomSheet(
         onDismissRequest = { if (!isBusy) onDismiss() },
         sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surface,
     ) {
         Column(
             modifier = Modifier
@@ -87,40 +73,27 @@ fun AuthMnemonicSheet(
             Text(
                 text = stringResource(R.string.auth_enter_mnemonic),
                 style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
             )
-
             Spacer(Modifier.height(8.dp))
-
             Text(
                 text = stringResource(R.string.auth_mnemonic_subtitle),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
-
             Spacer(Modifier.height(16.dp))
-
             LinearProgressIndicator(
                 progress = { filledCount / WORD_COUNT.toFloat() },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(4.dp)
-                    .clip(CircleShape),
+                modifier = Modifier.fillMaxWidth(),
             )
-
             Spacer(Modifier.height(8.dp))
-
             Text(
                 text = stringResource(R.string.auth_words_filled, filledCount),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
             Spacer(Modifier.height(8.dp))
-
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 modifier = Modifier
@@ -141,14 +114,11 @@ fun AuthMnemonicSheet(
                                 .take(24)
                         },
                         focusRequester = focusRequesters[index],
-                        onNext = {
-                            focusRequesters.getOrNull(index + 1)?.requestFocus()
-                        },
+                        onNext = { focusRequesters.getOrNull(index + 1)?.requestFocus() },
                         onDone = { focusManager.clearFocus() },
                     )
                 }
             }
-
             if (errorMessage != null) {
                 Spacer(Modifier.height(8.dp))
                 Text(
@@ -158,50 +128,31 @@ fun AuthMnemonicSheet(
                     textAlign = TextAlign.Center,
                 )
             }
-
             Spacer(Modifier.height(16.dp))
-
             Button(
                 onClick = {
                     focusManager.clearFocus()
                     onAuthorize(words.joinToString(" ") { it.trim() })
                 },
                 enabled = isComplete && !isBusy,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp),
-                shape = CircleShape,
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 if (isBusy) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        strokeWidth = 2.dp,
-                        color = MaterialTheme.colorScheme.onPrimary,
-                    )
+                    CircularProgressIndicator(modifier = Modifier.size(20.dp))
                 } else {
-                    Text(
-                        text = stringResource(R.string.auth_authorize),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
+                    Text(text = stringResource(R.string.auth_authorize))
                 }
             }
-
             TextButton(
                 onClick = {
                     focusManager.clearFocus()
                     onNoAccount()
                 },
                 enabled = !isBusy,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp),
+                modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(
-                    text = stringResource(R.string.auth_no_account),
-                    style = MaterialTheme.typography.titleSmall,
-                )
+                Text(text = stringResource(R.string.auth_no_account))
             }
         }
     }
 }
-

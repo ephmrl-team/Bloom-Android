@@ -1,6 +1,5 @@
 package pw.ephmrl.bloom.ui.chat
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -22,7 +20,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -58,7 +55,7 @@ internal fun TextContent(
             Text(
                 text = messageTimeFormatter.format(item.sentAt),
                 style = MaterialTheme.typography.labelSmall,
-                color = LocalContentColor.current.copy(alpha = 0.7f),
+                color = LocalContentColor.current,
             )
             if (showStatus) {
                 StatusIcon(status = status)
@@ -90,7 +87,7 @@ internal fun EmojiContent(
             Text(
                 text = messageTimeFormatter.format(item.sentAt),
                 style = MaterialTheme.typography.labelSmall,
-                color = LocalContentColor.current.copy(alpha = 0.7f),
+                color = LocalContentColor.current,
             )
             if (showStatus) {
                 StatusIcon(status = status)
@@ -128,7 +125,7 @@ internal fun StatusIcon(status: MessageStatus) {
 @Composable
 internal fun QuoteBlock(item: MessageItem, onClick: () -> Unit) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier
             .widthIn(max = 300.dp)
@@ -139,13 +136,13 @@ internal fun QuoteBlock(item: MessageItem, onClick: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
+            Surface(
                 modifier = Modifier
-                    .width(3.dp)
-                    .height(30.dp)
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(MaterialTheme.colorScheme.primary),
-            )
+                    .width(4.dp)
+                    .height(32.dp),
+                shape = MaterialTheme.shapes.small,
+                color = MaterialTheme.colorScheme.primary,
+            ) {}
             Text(
                 text = item.replyPreview
                     ?: stringResource(R.string.chat_reply_message),

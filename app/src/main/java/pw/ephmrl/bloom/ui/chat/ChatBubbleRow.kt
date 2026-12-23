@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
@@ -79,11 +78,11 @@ internal fun ChatBubbleRow(
 
             Box {
                 Surface(
-                    shape = bubbleShape(me = item.me, isGroupEnd = isGroupEnd),
+                    shape = MaterialTheme.shapes.large,
                     color = if (item.me) {
                         MaterialTheme.colorScheme.primary
                     } else {
-                        MaterialTheme.colorScheme.surfaceContainerHigh
+                        MaterialTheme.colorScheme.surfaceContainerHighest
                     },
                     contentColor = contentColor,
                     modifier = Modifier.combinedClickable(
@@ -137,25 +136,6 @@ internal fun ChatBubbleRow(
                 )
             }
         }
-    }
-}
-
-private fun bubbleShape(me: Boolean, isGroupEnd: Boolean): RoundedCornerShape {
-    val tail = if (isGroupEnd) 6.dp else 20.dp
-    return if (me) {
-        RoundedCornerShape(
-            topStart = 20.dp,
-            topEnd = 20.dp,
-            bottomStart = 20.dp,
-            bottomEnd = tail,
-        )
-    } else {
-        RoundedCornerShape(
-            topStart = 20.dp,
-            topEnd = 20.dp,
-            bottomStart = tail,
-            bottomEnd = 20.dp,
-        )
     }
 }
 

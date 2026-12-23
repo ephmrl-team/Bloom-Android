@@ -1,30 +1,25 @@
 package pw.ephmrl.bloom.ui.chatlist
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Badge
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import pw.ephmrl.bloom.R
 import pw.ephmrl.bloom.sdk.model.ChatResponse
-import pw.ephmrl.bloom.ui.components.TypingDots
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -37,24 +32,26 @@ internal enum class ChatReceipt {
     Read,
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun TypingIndicator() {
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        LoadingIndicator(modifier = Modifier.size(16.dp))
         Text(
             text = stringResource(R.string.chats_typing),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        TypingDots(dotSize = 6.dp)
     }
 }
 
 @Composable
 internal fun ReceiptIcon(receipt: ChatReceipt) {
     Icon(
-        painter = painterResource(
-            if (receipt == ChatReceipt.Read) R.drawable.ic_checkmark else R.drawable.ic_checkmark,
-        ),
+        painter = painterResource(R.drawable.ic_checkmark),
         contentDescription = stringResource(
             if (receipt == ChatReceipt.Read) R.string.chats_read else R.string.chats_sent,
         ),
@@ -66,22 +63,10 @@ internal fun ReceiptIcon(receipt: ChatReceipt) {
 @Composable
 internal fun UnreadBadge(count: Int) {
     val description = stringResource(R.string.chats_unread, count)
-    Box(
-        modifier = Modifier
-            .defaultMinSize(minWidth = 20.dp, minHeight = 20.dp)
-            .clip(RoundedCornerShape(percent = 50))
-            .background(MaterialTheme.colorScheme.primary)
-            .padding(horizontal = 6.dp)
-            .semantics { contentDescription = description },
-        contentAlignment = Alignment.Center,
+    Badge(
+        modifier = Modifier.semantics { contentDescription = description },
     ) {
-        Text(
-            text = count.toString(),
-            color = MaterialTheme.colorScheme.onPrimary,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-        )
+        Text(text = count.toString(), style = MaterialTheme.typography.labelSmall)
     }
 }
 

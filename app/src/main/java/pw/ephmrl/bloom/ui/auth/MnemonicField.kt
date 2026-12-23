@@ -1,27 +1,19 @@
 ﻿package pw.ephmrl.bloom.ui.auth
 
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import pw.ephmrl.bloom.R
 
 @Composable
@@ -33,14 +25,6 @@ internal fun MnemonicField(
     onNext: () -> Unit,
     onDone: () -> Unit,
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val focused by interactionSource.collectIsFocusedAsState()
-    val numberColor = if (focused || value.isNotEmpty()) {
-        MaterialTheme.colorScheme.primary
-    } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
-    }
-
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
@@ -48,7 +32,6 @@ internal fun MnemonicField(
             .fillMaxWidth()
             .focusRequester(focusRequester),
         singleLine = true,
-        shape = RoundedCornerShape(16.dp),
         textStyle = MaterialTheme.typography.bodyLarge,
         placeholder = {
             Text(
@@ -60,8 +43,6 @@ internal fun MnemonicField(
             Text(
                 text = "${index + 1}",
                 style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = numberColor,
             )
         },
         keyboardOptions = KeyboardOptions(
@@ -74,13 +55,5 @@ internal fun MnemonicField(
             onNext = { onNext() },
             onDone = { onDone() },
         ),
-        interactionSource = interactionSource,
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = MaterialTheme.colorScheme.primary,
-            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
-            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-        ),
     )
 }
-
