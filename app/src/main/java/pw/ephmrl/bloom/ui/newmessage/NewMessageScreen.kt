@@ -33,13 +33,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import pw.ephmrl.bloom.R
-import pw.ephmrl.bloom.sdk.BloomClient
+import pw.ephmrl.bloom.sdk.BloomApi
 import pw.ephmrl.bloom.sdk.model.User
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun NewMessageScreen(
-    client: BloomClient?,
+    client: BloomApi?,
     onClose: () -> Unit,
     onUserSelected: (User) -> Unit,
     modifier: Modifier = Modifier,

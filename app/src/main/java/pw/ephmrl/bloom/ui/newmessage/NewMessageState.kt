@@ -8,13 +8,13 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
-import pw.ephmrl.bloom.sdk.BloomClient
+import pw.ephmrl.bloom.sdk.BloomApi
 import pw.ephmrl.bloom.sdk.model.User
 
 private const val SEARCH_DEBOUNCE_MS = 250L
 
 class NewMessageState(
-    private val client: BloomClient?,
+    private val client: BloomApi?,
 ) {
     var query by mutableStateOf("")
         private set

@@ -51,7 +51,8 @@ Key decisions:
 - Keep one `:app` module plus `:materialglass`; no multi-module refactor of the app itself.
 - Expand `sdk/BloomClient` to wrap every `bloom-root/client` export (JSON variants, byte arrays, listeners) and put
   a Kotlin `BloomApi` interface in front of it so state holders/tests use fakes; mock mode via intent extras in Debug.
-- Rebuild `BloomRoot.aar` with `scripts/build-sdk.sh` (gomobile, `-androidapi 26` or `-androidapi 33` once minSdk is 33).
+- Rebuild `BloomRoot.aar` with `scripts/build-sdk.sh` (gomobile, `-androidapi 33`, stripped with `-ldflags="-s -w"`,
+  plus the `modernc.org/libc` Android x86_64 seccomp patch).
 - Bump baseline to minSdk 33, compileSdk/targetSdk 37.1, Compose BOM 2026.12.00, Kotlin 2.3.x, Material3 1.5.0, Coil
   3.5.0, MaterialKolor 5.0.1, Media3 1.11.1 (approved in `reference.md`); migrate MaterialGlass from its `:app` demo
   into `:materialglass` and drop `material-icons-extended`.
@@ -60,7 +61,12 @@ Key decisions:
 
 ## Phases
 
-### Phase 0 — Foundations (2–3 agent-days)
+### Phase 0 - Foundations (done)
+
+Status: completed. All strings and SVG icons from the iOS catalog are ported, `BloomRoot.aar` is rebuilt for API 33
+with the full export set, `BloomClient`/`BloomApi`/`MockBloomApi` cover every SDK area, `:materialglass` is vendored
+at API 33, theme tokens/accent store/glass tokens/router/shared components/test infrastructure are in place, and the
+existing screens build, run on `Bloom_API_33` and launch in mock mode.
 
 1. Rebuild `BloomRoot.aar` from `../bloom-root` with gomobile; verify it loads on API 33 and exposes the full export set.
 2. Expand `BloomClient` + `BloomListeners` + models for: delete chat/message + deleted listener, drafts, unsent, media

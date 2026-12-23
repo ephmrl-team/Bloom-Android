@@ -5,17 +5,21 @@ Everything behind `AGENTS.md`: toolchain, commands, performance budgets, design 
 ## Toolchain (this machine)
 
 - Windows 11, AMD Ryzen 5 5600G (6C/12T), 32 GB RAM, NVIDIA RTX 3050, C: small / E: large (put Android Studio on E:).
-- JDK 21 (`JAVA_HOME=C:\Program Files\Java\jdk-21`), Gradle wrapper 9.6.0, AGP 9.5.3, Kotlin 2.2.10 (Compose plugin),
-  Compose BOM 2026.02.01, Material3 1.5.0, compileSdk 36, minSdk 26, targetSdk 36 — as of the parity baseline.
-- Planned parity baseline (see `parity-plan.md`): minSdk 33, compileSdk/targetSdk 37.1, Compose BOM 2026.12.00,
-  Kotlin 2.3.x, Material3 1.5.0, Coil 3.5.0, MaterialKolor 5.0.1, Media3 1.11.1, `:materialglass` module.
+- JDK 21 (`JAVA_HOME=C:\Program Files\Java\jdk-21`), Gradle wrapper 9.6.0, AGP 9.5.3, Kotlin 2.3.21 (Compose plugin),
+  Compose BOM 2026.12.00, Material3 1.5.0, compileSdk 37.1, minSdk 33, targetSdk 37, `:materialglass` module,
+  Coil 3.5.0, MaterialKolor 5.0.1, Media3 1.11.1. `verify.ps1` runs Gradle with a minimal clean PATH because the
+  inherited user PATH may contain quoted fragments that break test-worker command lines.
 - Android SDK `C:\Users\dikiy\AppData\Local\Android\Sdk` (`ANDROID_HOME`); `platform-tools`, `emulator`,
   `platforms/android-33`, `platforms/android-36`, `platforms/android-37.1`, `build-tools/36.1.0`, `build-tools/37.0.0`,
   `cmake/3.22.1`, `ndk/28.2.13676358`, `system-images/android-33/google_apis/x86_64`.
 - Android Studio Rabbit 3 (2026.2.3.x) at `E:\Android\AndroidStudio`; AVD `Bloom_API_33` (Pixel 9, API 33, x86_64,
   6 cores, 6 GB RAM, hardware GPU). Emulator acceleration requires WHPX or AEHD (see `device-workflow.md`).
 - Go 1.26.5, `gomobile`/`gobind` in `%USERPROFILE%\go\bin`; `bloom-root` SDK AAR is rebuilt with `scripts/build-sdk.sh`
-  from a sibling `../bloom-root` checkout (module `github.com/ephmrl-team/bloom-root/client`, `-target=android`).
+  from a sibling `../bloom-root` checkout (`-target=android/arm,android/arm64,android/amd64`, `-androidapi 33`,
+  `-ldflags="-s -w"`). The script also patches `modernc.org/libc` for Android x86_64 seccomp (see `README.md`).
+- Ported resources: `values/strings_ios.xml` + `values-ru/strings_ios.xml` (all iOS catalog keys via
+  `scripts/port_ios_strings.py`), `res/drawable/ic_ios_*.xml` + `BloomIcons` map (all iOS SVG icons via
+  `scripts/port_ios_icons.py`), and `:materialglass` engine/components via `scripts/port_materialglass.py`.
 - Git Bash at `C:\Program Files\Git\bin\bash.exe` for the shell scripts; PowerShell wrappers in `Scripts/*.ps1`.
 
 ## Commands

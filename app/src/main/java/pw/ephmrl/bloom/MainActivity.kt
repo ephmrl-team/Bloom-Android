@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
-import pw.ephmrl.bloom.ui.BloomApp
+import pw.ephmrl.bloom.ui.RootScreen
 import pw.ephmrl.bloom.ui.settings.AppearanceMode
 import pw.ephmrl.bloom.ui.settings.AppearanceStore
 import pw.ephmrl.bloom.ui.theme.BloomTheme
@@ -14,6 +14,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         AppearanceStore.initialize(applicationContext)
+        if (intent.getBooleanExtra("mock", false)) {
+            BloomSdk.initializeMock(intent.getStringExtra("mockScenario"))
+        }
         enableEdgeToEdge()
         setContent {
             val mode = AppearanceStore.mode.value
@@ -23,7 +26,7 @@ class MainActivity : ComponentActivity() {
                 AppearanceMode.Dark -> true
             }
             BloomTheme(darkTheme = darkTheme) {
-                BloomApp()
+                RootScreen()
             }
         }
     }

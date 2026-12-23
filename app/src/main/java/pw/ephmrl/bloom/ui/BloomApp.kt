@@ -36,6 +36,8 @@ import pw.ephmrl.bloom.sdk.storage.BloomStorage
 import pw.ephmrl.bloom.ui.auth.AuthFlow
 import pw.ephmrl.bloom.ui.chatlist.rememberChatsState
 import pw.ephmrl.bloom.ui.main.MainScreen
+import pw.ephmrl.bloom.ui.navigation.LocalRouter
+import pw.ephmrl.bloom.ui.navigation.Route
 
 private enum class SessionState {
     Loading,
@@ -49,11 +51,13 @@ fun BloomApp() {
     var user by remember { mutableStateOf<User?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val router = LocalRouter.current
 
     LaunchedEffect(Unit) {
         val client = BloomSdk.client
         if (client == null) {
             state = SessionState.Unauthenticated
+            router.setRoot(Route.Auth)
             return@LaunchedEffect
         }
 
@@ -64,17 +68,25 @@ fun BloomApp() {
         if (restoredUser != null) {
             user = restoredUser
             state = SessionState.Authenticated
+            router.setRoot(Route.Main)
         } else {
             state = SessionState.Unauthenticated
+            router.setRoot(Route.Auth)
         }
     }
 
-    when (state) {
-        SessionState.Loading -> SplashScreen()
+    when (router.current) {
+        Route.Auth -> AuthFlow(
+            onAuthenticated = { authenticated ->
+                user = authenticated
+                state = SessionState.Authenticated
+                router.setRoot(Route.Main)
+            },
+        )
 
-        SessionState.Authenticated -> {
+        Route.Main -> {
             val currentUser = user
-            if (currentUser == null) {
+            if (state == SessionState.Loading || currentUser == null) {
                 SplashScreen()
             } else {
                 val chatsState = rememberChatsState(BloomSdk.client)
@@ -89,18 +101,20 @@ fun BloomApp() {
                             }
                             user = null
                             state = SessionState.Unauthenticated
+                            router.setRoot(Route.Auth)
                         }
                     },
                 )
             }
         }
 
-        SessionState.Unauthenticated -> AuthFlow(
-            onAuthenticated = { authenticated ->
-                user = authenticated
-                state = SessionState.Authenticated
-            },
-        )
+        else -> {
+            if (state == SessionState.Loading) {
+                SplashScreen()
+            } else {
+                router.setRoot(if (state == SessionState.Authenticated) Route.Main else Route.Auth)
+            }
+        }
     }
 }
 

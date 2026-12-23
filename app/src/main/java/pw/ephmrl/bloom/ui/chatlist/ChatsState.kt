@@ -12,7 +12,7 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import pw.ephmrl.bloom.sdk.BloomChatsListener
-import pw.ephmrl.bloom.sdk.BloomClient
+import pw.ephmrl.bloom.sdk.BloomApi
 import pw.ephmrl.bloom.sdk.BloomMessagesListener
 import pw.ephmrl.bloom.sdk.BloomMessagesSeenListener
 import pw.ephmrl.bloom.sdk.BloomTypingListener
@@ -23,6 +23,9 @@ import pw.ephmrl.bloom.sdk.model.RawChat
 import pw.ephmrl.bloom.sdk.model.TypingUpdateEvent
 import pw.ephmrl.bloom.sdk.model.User
 import pw.ephmrl.bloom.ui.chat.MessagesState
+import pw.ephmrl.bloom.ui.chat.applySeen
+import pw.ephmrl.bloom.ui.chat.receive
+import pw.ephmrl.bloom.ui.chat.setPeerTyping
 import java.time.Instant
 
 class ChatsState {
@@ -176,7 +179,7 @@ class ChatsState {
 }
 
 @Composable
-fun rememberChatsState(client: BloomClient?): ChatsState {
+fun rememberChatsState(client: BloomApi?): ChatsState {
     val state = remember(client) { ChatsState() }
     val scope = rememberCoroutineScope()
 
