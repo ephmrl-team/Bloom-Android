@@ -14,6 +14,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-33" "platforms;android-37.1" "build-tools;37.0.0" > /dev/null
       - uses: gradle/actions/setup-gradle@v4
       - name: Verify
         run: |
