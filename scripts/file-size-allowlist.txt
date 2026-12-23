@@ -1,0 +1,7 @@
+# pattern max-lines
+# Baseline debt from the original app; split these as their phase is implemented.
+sdk/BloomClient.kt 600
+sdk/internal/Mnemonic.kt 400
+ui/auth/AuthMnemonicSheet.kt 270
+ui/chat/ChatScreen.kt 380
+ui/chat/MessagesState.kt 900
